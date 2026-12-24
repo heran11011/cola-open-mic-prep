@@ -1,4 +1,4 @@
-# Cola 开放麦 · 嘉宾小成就发现与备课 Skill（`cola-open-mic-prep` v1.3.0）
+# Cola 开放麦 · 嘉宾小成就发现与备课 Skill（`cola-open-mic-prep` v1.3.1）
 
 > 报名 Cola 开放麦，不知道自己在 Cola 里做过哪些值得讲的小成就，或者怕上台紧张卡壳、不会做 PPT？
 > 安装本 Skill 后，Cola 会**先征得授权轻量帮你翻出近期小成就候选，等你挑中 1 个后再一键生成 5 分钟轻量版或 10 分钟标准版开放麦 PPT、逐页口语串讲稿与 Q&A 预案**。无需自己封装 Skill，也不逼新人硬凑数据或编翻车。
@@ -45,7 +45,7 @@
 
 ```text
 cola-open-mic-prep/
-├── SKILL.md                                # Cola 读取执行的主指令（v1.3.0）
+├── SKILL.md                                # Cola 读取执行的主指令（v1.3.1）
 ├── README.md                               # 本使用说明
 ├── LICENSE                                 # MIT 开源许可
 ├── references/

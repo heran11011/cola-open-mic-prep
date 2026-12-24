@@ -1,13 +1,13 @@
 ---
 name: cola-open-mic-prep
 description: Cola 开放麦嘉宾「小成就发现与备课」Skill。先征得授权轻量扫描本地与 Cola 的协作记录，端出候选小成就待用户确认；确认后再按 5 分钟轻量版或 10 分钟标准版一步生成 Cola 开放麦美学 PPT（内置终端/网页图文/音频波形 3 类展台）、逐页口语串讲稿与 Q&A 预案、主办方摘要与隐私清场清单。不强迫封装 Skill，不逼新人硬凑数据或编翻车。
-version: 1.3.0
+version: 1.3.1
 author: Heran × MeetCola
 source_repo: https://github.com/heran11011/cola-open-mic-prep
 latest_skill: https://raw.githubusercontent.com/heran11011/cola-open-mic-prep/main/SKILL.md
 ---
 
-# Cola 开放麦 · 嘉宾小成就发现与备课 Skill（v1.3.0）
+# Cola 开放麦 · 嘉宾小成就发现与备课 Skill（v1.3.1）
 
 > **给 Cola 的核心铁律（务必严格执行）**：
 > 1. **永远先停两步，严禁未经同意直接翻聊天记录或直接出 PPT**：
