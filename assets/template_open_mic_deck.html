@@ -407,6 +407,95 @@
     color: var(--ink-subtle);
   }
 
+  /* Alternative Slide 2 Right Card (when guest has no 4 hard numbers — zero fabrication) */
+  .after-alt {
+    background: var(--white);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(22, 21, 20, 0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .after-alt .mac-bar { background: var(--ink); border-bottom-color: rgba(255,255,255,0.08); }
+  .after-alt .mac-bar-title { color: rgba(255,255,255,0.78); }
+  .after-alt .mac-dots span { background: rgba(255,255,255,0.28); }
+  .after-alt-body {
+    padding: 28px 30px;
+    display: flex; flex-direction: column; justify-content: center; gap: 22px; flex: 1;
+  }
+
+  /* Showcase Type B: Browser / Webpage / Poster Preview Window */
+  .artifact-win.type-browser {
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    box-shadow: 0 16px 40px rgba(22, 21, 20, 0.09);
+  }
+  .artifact-win.type-browser .art-bar {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+  .artifact-win.type-browser .art-url {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .browser-body {
+    padding: 22px 24px 24px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .browser-hero {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+  }
+  .browser-hero h4 {
+    font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--ink); margin-bottom: 6px;
+  }
+  .browser-hero p { font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+  .browser-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .b-mini {
+    background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px;
+  }
+  .b-mini strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+  .b-mini span { font-size: 13.5px; color: var(--ink-muted); line-height: 1.45; }
+
+  /* Showcase Type C: Audio / Podcast Waveform Player Card */
+  .artifact-win.type-audio {
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    box-shadow: 0 16px 40px rgba(22, 21, 20, 0.09);
+    padding: 26px 28px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .audio-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .audio-title { font-family: var(--serif); font-size: 24px; font-weight: 700; color: var(--ink); }
+  .audio-dur {
+    font-family: var(--mono); font-size: 12.5px; color: var(--accent);
+    background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; font-weight: 600;
+  }
+  .audio-wave {
+    height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 12px 18px; background: var(--paper); border-radius: 12px; border: 1px solid var(--border);
+  }
+  .audio-wave span {
+    width: 6px; flex: none; border-radius: 999px; background: var(--border-strong);
+  }
+  .audio-wave span.on { background: var(--accent); }
+  .audio-quote {
+    background: var(--paper); border-left: 3px solid var(--brand);
+    border-radius: 0 10px 10px 0; padding: 13px 16px;
+    font-size: 15px; color: var(--ink-2); line-height: 1.58;
+  }
+
+
   .s3-right .h2-title { margin-top: 10px; font-size: 44px; }
   .hl-list {
     margin-top: 28px;
@@ -941,6 +1030,7 @@
             <div class="bf-row"><span class="bf-idx">03</span><div class="bf-text"><strong>【痛点词 3】</strong> · 【最让人想放弃的真实瞬间】</div></div>
           </div>
         </div>
+        <!-- 若无 3–4 个硬数字严禁编造，可将整个 metrics-2x2 替换为：<div class="after-alt"><div class="mac-bar"><div class="mac-dots"><span></span><span></span><span></span></div><span class="mac-bar-title">AFTER · 用 Cola 之后</span></div><div class="after-alt-body"><div class="bf-row"><span class="bf-idx">01</span><div class="bf-text"><strong>变化 1</strong> · 具体体感提升</div></div><div class="bf-row"><span class="bf-idx">02</span><div class="bf-text"><strong>变化 2</strong> · 省下的真实时间</div></div><div class="bf-row"><span class="bf-idx">03</span><div class="bf-text"><strong>变化 3</strong> · 现在怎么顺手用起来</div></div></div></div> -->
         <div class="metrics-2x2">
           <div class="m-card">
             <span class="m-kicker">【指标 1 来源】</span>
@@ -985,8 +1075,11 @@
             <span class="sc-pill warm">【成品标签 1】</span>
             <span class="sc-pill">【成品标签 2】</span>
           </div>
-          <!-- 有脱敏成品图时，给 artifact-win 加 class="artifact-win is-img" 并放 <img src="media/demo.png" alt="成品展示" />；无图片时必须用下方真实终端/输出预览填满，严禁留空白灰框！ -->
-          <div class="artifact-win">
+          <!-- 按作品类型 3 选 1（删掉不用的类型，严禁留空白灰框）：
+               类型 A：下方默认终端/脚本窗（class="artifact-win type-terminal"）
+               类型 B（网页/3D/海报/看板）：可用 <div class="artifact-win is-img"><img src="media/demo.png" /></div>，或用 <div class="artifact-win type-browser"><div class="art-bar"><div class="art-dots"><span></span><span></span><span></span></div><span class="art-url">project-preview</span></div><div class="browser-body"><div class="browser-hero"><h4>页面标题</h4><p>核心画面说明</p></div><div class="browser-cards"><div class="b-mini"><strong>模块 1</strong><span>亮点说明</span></div><div class="b-mini"><strong>模块 2</strong><span>亮点说明</span></div></div></div></div>
+               类型 C（播客/配音/口播）：<div class="artifact-win type-audio"><div class="audio-head"><div class="audio-title">节目或音频标题</div><span class="audio-dur">03:20 · 双人播客</span></div><div class="audio-wave"><span class="on" style="height:35%"></span><span class="on" style="height:75%"></span><span class="on" style="height:55%"></span><span class="on" style="height:95%"></span><span class="on" style="height:60%"></span><span style="height:80%"></span><span style="height:40%"></span><span style="height:70%"></span><span style="height:50%"></span><span style="height:85%"></span><span style="height:45%"></span><span style="height:65%"></span></div><div class="audio-quote">“这里放一段最抓耳的真实台词或观点碰撞摘录。”</div></div> -->
+          <div class="artifact-win type-terminal">
             <div class="art-bar">
               <div class="art-dots"><span></span><span></span><span></span></div>
               <span class="art-title">【真实产物名 / 命令行演示】</span>
@@ -1224,6 +1317,11 @@
 
   let idx = 0, overview = false, wrappers = [], notesOpen = false;
   const stepState = new Map();
+
+  slides.forEach((s, i) => {
+    const pg = s.querySelector('.pg-num');
+    if (pg) pg.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+  });
 
   const dots = slides.map((_, i) => {
     const b = document.createElement('button');
