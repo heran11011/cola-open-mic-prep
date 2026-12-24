@@ -7,22 +7,24 @@
 <style>
   :root {
     --paper: #FBF7F0;
-    --paper-soft: #F3ECE0;
+    --paper-warm: #F4EADC;
     --white: #FFFFFF;
     --ink: #161514;
-    --ink-2: #4A453F;
-    --ink-muted: #6E675E;
-    --ink-subtle: #9A9287;
-    --border: #E8E0D4;
-    --border-strong: #C9BEB0;
+    --ink-2: #46413C;
+    --ink-muted: #706960;
+    --ink-subtle: #9E958A;
+    --border: #EAE2D6;
+    --border-strong: #D3C8B9;
     --brand: #F88F38;
-    --accent-warm: #C75D1E;
+    --accent: #CC591C;
+    --accent-soft: rgba(248, 143, 56, 0.11);
+    --bubble-ai: #EEEBE5;
     --danger: #BC4F43;
     --danger-bg: rgba(242, 97, 81, 0.09);
     --success: #3E7840;
     --success-bg: rgba(92, 186, 95, 0.11);
     --serif: "Spectral", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
-    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", "SF Pro Text", system-ui, sans-serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Segoe UI", system-ui, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, monospace;
   }
 
@@ -50,7 +52,7 @@
     transform-origin: center center;
     overflow: hidden;
     background: var(--paper);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
   }
 
   .slide {
@@ -60,7 +62,7 @@
     color: var(--ink);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.26s cubic-bezier(.22, 1, .36, 1);
+    transition: opacity 0.28s cubic-bezier(.22, 1, .36, 1);
     overflow: hidden;
   }
   .slide.active {
@@ -68,522 +70,715 @@
     pointer-events: auto;
     z-index: 2;
   }
-  .slide.is-dark {
-    background: #161514;
-    color: #FFFFFF;
-  }
 
-  /* Standard Frame */
+  /* Editorial Frame */
   .frame {
     position: relative;
     width: 100%; height: 100%;
-    padding: 48px 84px 72px;
+    padding: 44px 84px 68px;
     display: flex;
     flex-direction: column;
+    z-index: 2;
   }
 
+  /* Top & Bottom Chrome (Exact Heran Open Mic Rhythm) */
   .top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 34px;
+    height: 32px;
     flex-shrink: 0;
   }
   .top-left {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
   .cola-logo {
     display: inline-flex;
     align-items: center;
-    height: 28px;
+    height: 26px;
     flex-shrink: 0;
   }
-  .cola-logo.lg { height: 42px; }
   .cola-logo img { height: 100%; width: auto; display: block; }
-  .open-mic-sep {
-    color: var(--border-strong);
-    font-size: 15px;
-  }
-  .open-mic-label {
+  .chrome-sep { color: var(--border-strong); font-size: 14px; }
+  .chrome-label {
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 0.14em;
     color: var(--ink-muted);
     text-transform: uppercase;
   }
-  .is-dark .open-mic-label { color: rgba(255, 255, 255, 0.56); }
-
-  .top-right {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .act-tag {
-    display: inline-flex;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: var(--ink-2);
-    background: var(--white);
-    border: 1px solid var(--border);
-    padding: 5px 14px;
-    border-radius: 999px;
-  }
-  .is-dark .act-tag {
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.14);
-    color: rgba(255, 255, 255, 0.78);
-  }
   .pg-num {
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--ink-subtle);
     font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
   }
-  .is-dark .pg-num { color: rgba(255, 255, 255, 0.45); }
+  .slide-foot-l {
+    position: absolute;
+    left: 84px; bottom: 26px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-subtle);
+    z-index: 3;
+  }
 
-  /* Common Headlines */
-  .h2-title {
-    margin-top: 34px;
-    font-family: var(--serif);
-    font-size: 48px;
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  .h2-title {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: 46px;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.22;
+    line-height: 1.2;
     color: var(--ink);
   }
-  .h2-lead {
-    margin-top: 12px;
-    font-size: 20px;
-    color: var(--ink-muted);
-    line-height: 1.5;
-  }
+  .h2-title em { font-style: normal; color: var(--accent); }
 
-  /* 01 Cover — Warm Editorial + Official Co Line-Art */
+  /* 01 Cover — Warm Editorial + Glowing Official Co */
   .cover-grid {
     margin: auto 0;
     display: grid;
-    grid-template-columns: 1.22fr 0.78fr;
-    gap: 56px;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 44px;
     align-items: center;
   }
-  .cover-kicker {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--accent-warm);
-    margin-bottom: 22px;
-  }
   .cover-h1 {
+    margin-top: 16px;
     font-family: var(--serif);
-    font-size: 74px;
-    font-weight: 600;
+    font-size: 78px;
+    font-weight: 700;
     letter-spacing: -0.025em;
-    line-height: 1.15;
+    line-height: 1.12;
     color: var(--ink);
   }
   .cover-sub {
     margin-top: 24px;
-    font-size: 23px;
+    font-family: var(--serif);
+    font-size: 25px;
     color: var(--ink-2);
-    line-height: 1.55;
+    line-height: 1.5;
   }
-  .cover-sub em {
-    font-style: normal;
-    color: var(--accent-warm);
-    font-weight: 600;
-  }
-  .cover-meta-row {
+  .cover-sub em { font-style: normal; color: var(--accent); font-weight: 600; }
+  .cover-meta {
     margin-top: 32px;
     display: flex;
     align-items: center;
-    gap: 18px;
-    font-size: 16px;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 13px;
     color: var(--ink-muted);
   }
   .cover-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 16px;
+    padding: 6px 15px;
     border-radius: 999px;
-    background: var(--white);
-    border: 1px solid var(--border-strong);
-    color: var(--ink);
-    font-size: 14px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(248, 143, 56, 0.36);
+    color: var(--accent);
     font-weight: 600;
+    letter-spacing: 0.05em;
   }
   .cover-co-wrap {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
   }
+  .cover-co-wrap::before {
+    content: "";
+    position: absolute;
+    width: 390px; height: 390px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(248, 143, 56, 0.16) 0%, rgba(248, 143, 56, 0) 70%);
+    pointer-events: none;
+  }
   .cover-co {
-    width: 410px;
-    height: auto;
+    position: relative;
+    width: 410px; height: auto;
     display: block;
   }
 
-  /* 02 Hero Proof + Live Demo Split */
-  .proof-grid {
-    margin-top: 36px;
+  /* 02 Proof & Pain — macOS BEFORE Window + 2x2 Orange/Black Metrics Grid */
+  .s2-wrap {
+    margin-top: 28px;
     flex: 1;
     display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
-    gap: 44px;
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 32px;
     align-items: stretch;
+    max-height: 450px;
   }
-  .proof-metrics {
+  .mac-win {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(22, 21, 20, 0.04);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .mac-bar {
+    height: 42px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(251, 247, 240, 0.55);
+  }
+  .mac-dots {
+    display: inline-flex;
+    gap: 7px;
+  }
+  .mac-dots span {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: #DDD4C7;
+  }
+  .mac-bar-title {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-subtle);
+  }
+  .before-list {
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    flex: 1;
+  }
+  .bf-row {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .bf-idx {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .bf-text {
+    font-size: 19.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .bf-text strong { color: var(--ink); font-weight: 700; }
+
+  .metrics-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .m-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 28px;
+    box-shadow: 0 8px 24px rgba(22, 21, 20, 0.035);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
   }
-  .pm-card {
-    flex: 1;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px 28px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
+  .m-kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-subtle);
+    letter-spacing: 0.04em;
   }
-  .pm-card.lead {
-    border: 2px solid var(--ink);
-  }
-  .pm-val {
-    font-size: 52px;
+  .m-val {
+    font-family: var(--serif);
+    font-size: 46px;
     font-weight: 700;
     letter-spacing: -0.03em;
+    line-height: 1.05;
     color: var(--ink);
     font-variant-numeric: tabular-nums;
-    min-width: 170px;
-    line-height: 1;
+    margin: 8px 0 6px;
   }
-  .pm-text h4 {
-    font-size: 20px;
+  .m-val.warm { color: var(--accent); }
+  .m-val small {
+    font-family: var(--sans);
+    font-size: 19px;
     font-weight: 600;
-    color: var(--ink);
+    margin-left: 4px;
   }
-  .pm-text p {
-    margin-top: 5px;
-    font-size: 16px;
-    color: var(--ink-muted);
-    line-height: 1.45;
-  }
-
-  .demo-frame {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 36px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 16px;
-    overflow: hidden;
-  }
-  .demo-frame img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    border-radius: 12px;
-  }
-  .demo-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--ink);
-    color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    padding: 6px 15px;
-    border-radius: 999px;
-  }
-  .demo-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: #5CBA5F;
-  }
-  .demo-frame h3 {
-    font-family: var(--serif);
-    font-size: 32px;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1.3;
-  }
-  .demo-frame p {
-    font-size: 18px;
-    color: var(--ink-muted);
-    max-width: 480px;
-    line-height: 1.58;
-  }
-  .demo-points {
-    margin-top: 8px;
-    list-style: none;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-    max-width: 480px;
-    background: var(--paper);
-    border-radius: 12px;
-    padding: 18px 22px;
-  }
-  .demo-points li {
-    font-size: 16.5px;
-    color: var(--ink-2);
-    padding-left: 16px;
-    position: relative;
-    line-height: 1.45;
-  }
-  .demo-points li::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 9px;
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--ink);
-  }
-
-  /* 03 Before / After Comparison */
-  .ba-grid {
-    margin-top: 40px;
-    flex: 1;
-    max-height: 440px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-  }
-  .ba-card {
-    border-radius: 18px;
-    padding: 36px 40px;
-    display: flex;
-    flex-direction: column;
-  }
-  .ba-card.before {
-    background: var(--paper-soft);
-    border: 1px solid var(--border);
-  }
-  .ba-card.after {
-    background: var(--white);
-    border: 2px solid var(--ink);
-  }
-  .ba-badge {
-    align-self: flex-start;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    padding: 5px 13px;
-    border-radius: 999px;
-    margin-bottom: 22px;
-  }
-  .ba-card.before .ba-badge { background: #E4DACB; color: var(--ink-2); }
-  .ba-card.after .ba-badge { background: var(--ink); color: #FFFFFF; }
-  .ba-card h3 {
-    font-family: var(--serif);
-    font-size: 32px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--ink);
-    margin-bottom: 24px;
-  }
-  .ba-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-  }
-  .ba-list li {
-    font-size: 20px;
-    line-height: 1.48;
-    color: var(--ink-2);
-    padding-left: 22px;
-    position: relative;
-  }
-  .ba-list li::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 11px;
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--border-strong);
-  }
-  .ba-card.after .ba-list li { color: var(--ink); }
-  .ba-card.after .ba-list li::before { background: var(--ink); }
-
-  /* 04 Three-Step Interactive Reveal */
-  .steps-grid {
-    margin-top: 42px;
-    flex: 1;
-    max-height: 410px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-  }
-  .step-card {
-    background: var(--white);
-    border: 1.5px solid var(--border);
-    border-radius: 18px;
-    padding: 32px 30px;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.25s ease, border-color 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
-  }
-  .step-card.is-dim { opacity: 0.42; }
-  .step-card.is-focus {
-    opacity: 1;
-    border-color: var(--ink);
-    border-width: 2px;
-    transform: translateY(-4px);
-    box-shadow: 0 14px 36px rgba(22, 21, 20, 0.08);
-  }
-  .step-num {
-    font-family: var(--mono);
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--accent-warm);
-    margin-bottom: 16px;
-  }
-  .step-card h3 {
-    font-family: var(--serif);
-    font-size: 28px;
-    font-weight: 600;
-    line-height: 1.3;
-    color: var(--ink);
-    margin-bottom: 14px;
-  }
-  .step-card p {
-    font-size: 18.5px;
-    line-height: 1.6;
-    color: var(--ink-2);
-  }
-  .step-role {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px dashed var(--border);
+  .m-desc {
     font-size: 15.5px;
     color: var(--ink-muted);
     line-height: 1.45;
   }
-  .step-role strong { color: var(--ink); }
-  .step-hint {
-    margin-top: 18px;
-    font-size: 13.5px;
+
+  /* 03 Real Artifact Showcase + 3 Highlights & Quote */
+  .s3-wrap {
+    margin: auto 0;
+    display: grid;
+    grid-template-columns: 0.96fr 1.04fr;
+    gap: 52px;
+    align-items: center;
+  }
+  .showcase-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .showcase-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .sc-pill {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+  .sc-pill.warm { background: var(--accent); }
+  .artifact-win {
+    background: #1B1A19;
+    color: #F4EFE6;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(22, 21, 20, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .artifact-win.is-img {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 10px;
+  }
+  .artifact-win.is-img img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+  }
+  .art-bar {
+    height: 38px;
+    padding: 0 16px;
+    background: #252321;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .art-dots { display: inline-flex; gap: 6px; }
+  .art-dots span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.22); }
+  .art-dots span:nth-child(1) { background: #F26151; }
+  .art-dots span:nth-child(2) { background: #EBC12F; }
+  .art-dots span:nth-child(3) { background: #5CBA5F; }
+  .art-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.56);
+  }
+  .art-body {
+    padding: 22px 24px 24px;
+    font-family: var(--mono);
+    font-size: 14.5px;
+    line-height: 1.72;
+    color: #EAE4DA;
+  }
+  .art-cmd { color: #F88F38; font-weight: 600; margin-bottom: 10px; display: block; }
+  .art-ok { color: #7AC88A; }
+  .art-dim { color: rgba(255, 255, 255, 0.52); }
+  .art-hl { color: #FFFFFF; font-weight: 600; }
+  .art-caption {
+    font-family: var(--mono);
+    font-size: 12px;
     color: var(--ink-subtle);
   }
 
-  /* 05 Single Deep Pitfall & Turnaround */
-  .turnaround-grid {
-    margin-top: 44px;
-    flex: 1;
-    max-height: 400px;
-    display: grid;
-    grid-template-columns: 1fr 48px 1.08fr 48px 1fr;
-    align-items: stretch;
-  }
-  .ta-card {
-    background: var(--white);
-    border: 1.5px solid var(--border);
-    border-radius: 18px;
-    padding: 34px 32px;
+  .s3-right .h2-title { margin-top: 10px; font-size: 44px; }
+  .hl-list {
+    margin-top: 28px;
     display: flex;
     flex-direction: column;
+    gap: 18px;
   }
-  .ta-card.win { border: 2px solid var(--ink); }
-  .ta-tag {
-    align-self: flex-start;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    padding: 5px 13px;
-    border-radius: 999px;
-    margin-bottom: 22px;
-  }
-  .ta-tag.fail { background: var(--danger-bg); color: var(--danger); }
-  .ta-tag.pivot { background: var(--paper-soft); color: var(--ink); }
-  .ta-tag.win { background: var(--success-bg); color: var(--success); }
-  .ta-card h3 {
-    font-family: var(--serif);
-    font-size: 29px;
-    font-weight: 600;
-    line-height: 1.32;
-    color: var(--ink);
-    margin-bottom: 16px;
-  }
-  .ta-card p {
-    font-size: 19px;
-    color: var(--ink-2);
-    line-height: 1.62;
-  }
-  .ta-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
-    color: var(--border-strong);
-  }
-
-  /* 06 Merged Manifesto & Closing (Obsidian Dark) */
-  .closing-wrap {
-    margin: auto 0;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    max-width: 1160px;
-  }
-  .closing-quote {
-    font-family: var(--serif);
-    font-size: 52px;
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.3;
-    color: #FFFFFF;
-  }
-  .closing-tips {
+  .hl-item {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: 36px 1fr;
+    align-items: baseline;
+    gap: 8px;
   }
-  .ct-item {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 14px;
-    padding: 20px 22px;
-  }
-  .ct-item h4 {
+  .hl-num {
+    font-family: var(--serif);
+    font-style: italic;
     font-size: 18px;
     font-weight: 600;
-    color: #FFFFFF;
-    margin-bottom: 6px;
+    color: var(--accent);
   }
-  .ct-item p {
-    font-size: 15.5px;
-    color: rgba(255, 255, 255, 0.68);
+  .hl-text {
+    font-size: 19px;
     line-height: 1.5;
+    color: var(--ink-2);
   }
-  .closing-foot {
-    margin-top: 8px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  .hl-text strong { color: var(--ink); }
+  .bridge-quote {
+    margin-top: 30px;
+    padding: 16px 22px;
+    background: var(--white);
+    border-left: 3.5px solid var(--brand);
+    border-radius: 0 12px 12px 0;
+    font-size: 18px;
+    color: var(--ink);
+    line-height: 1.5;
+    box-shadow: 0 6px 20px rgba(22, 21, 20, 0.03);
+  }
+
+  /* 04 Three-Step Editorial Overview (Press → to highlight 01 → 02 → 03) */
+  .s4-rule {
+    margin-top: 26px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+  .steps-3 {
+    margin-top: 26px;
+    flex: 1;
+    max-height: 360px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .step-col {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 28px;
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.26s ease, transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+  }
+  .step-col.is-dim { opacity: 0.36; }
+  .step-col.is-focus {
+    opacity: 1;
+    border: 2px solid var(--ink);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 36px rgba(22, 21, 20, 0.08);
+  }
+  .step-idx {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .step-col h3 {
+    font-family: var(--serif);
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .step-col p {
+    font-size: 18.5px;
+    line-height: 1.58;
+    color: var(--ink-2);
+  }
+  .step-foot {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* 05 Core Workflow + Real Cola Chat Bubble Mockup (Heran Signature!) */
+  .s5-wrap {
+    margin: auto 0;
+    display: grid;
+    grid-template-columns: 0.98fr 1.02fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .s5-left .h2-title { font-size: 44px; }
+  .action-cards {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .act-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    box-shadow: 0 6px 20px rgba(22, 21, 20, 0.03);
+  }
+  .act-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 17px;
-    color: rgba(255, 255, 255, 0.72);
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .act-head h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .act-chip {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .act-chip.dark {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+  .act-card p {
+    font-size: 16.5px;
+    line-height: 1.58;
+    color: var(--ink-2);
+  }
+  .tag-row {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .mini-tag {
+    font-size: 12.5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
   }
 
-  /* Minimalist Bottom Capsule Dots (Heran Open Mic Signature) */
+  /* Authentic Cola Chat Window */
+  .chat-win {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 14px 40px rgba(22, 21, 20, 0.06);
+    overflow: hidden;
+  }
+  .chat-body {
+    padding: 24px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .msg-user {
+    align-self: flex-end;
+    max-width: 84%;
+    background: var(--ink);
+    color: #FFFFFF;
+    padding: 13px 18px;
+    border-radius: 16px 16px 4px 16px;
+    font-size: 15.5px;
+    line-height: 1.52;
+  }
+  .msg-ai-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .co-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: block;
+    margin-top: 2px;
+  }
+  .msg-ai {
+    background: var(--bubble-ai);
+    color: var(--ink);
+    padding: 16px 18px;
+    border-radius: 4px 16px 16px 16px;
+    font-size: 15px;
+    line-height: 1.58;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .msg-ai strong { color: var(--ink); }
+  .msg-ai .ai-opt {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 9px 12px;
+    border: 1px solid rgba(22, 21, 20, 0.06);
+    font-size: 14.5px;
+  }
+
+  /* 06 Single Deep Pitfall & Turnaround */
+  .s6-wrap {
+    margin-top: 34px;
+    flex: 1;
+    max-height: 430px;
+    display: grid;
+    grid-template-columns: 0.94fr 1.06fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+  .pit-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .pit-badge {
+    align-self: flex-start;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+  .pit-card h3 {
+    font-family: var(--serif);
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .pit-card p {
+    font-size: 18px;
+    line-height: 1.58;
+    color: var(--ink-2);
+  }
+  .pit-quote {
+    margin-top: auto;
+    background: #1B1A19;
+    color: #F4EFE6;
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .pit-quote .err { color: #FF877B; }
+
+  .fix-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .fix-card {
+    flex: 1;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .fix-card.win { border: 2px solid var(--ink); }
+  .fix-badge {
+    align-self: flex-start;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .fix-badge.pivot { background: var(--accent-soft); color: var(--accent); }
+  .fix-badge.win { background: var(--success-bg); color: var(--success); }
+  .fix-card h4 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .fix-card p {
+    font-size: 17.5px;
+    color: var(--ink-2);
+    line-height: 1.56;
+  }
+
+  /* 07 Warm Manifesto Closing (Exact Heran Slide 11 Signature!) */
+  .ring-watermark {
+    position: absolute;
+    right: -110px;
+    bottom: -140px;
+    width: 620px; height: 620px;
+    border-radius: 50%;
+    border: 76px solid rgba(248, 143, 56, 0.12);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .s7-body {
+    margin: auto 0;
+    max-width: 1020px;
+  }
+  .s7-quote {
+    margin-top: 18px;
+    font-family: var(--serif);
+    font-size: 62px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.24;
+    color: var(--ink);
+  }
+  .s7-quote em { font-style: normal; color: var(--accent); }
+  .s7-sub {
+    margin-top: 28px;
+    font-size: 21px;
+    color: var(--ink-2);
+    line-height: 1.62;
+    max-width: 820px;
+  }
+  .s7-pills {
+    margin-top: 38px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .s7-pill {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(248, 143, 56, 0.3);
+    color: var(--accent);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .s7-sign {
+    font-size: 15px;
+    color: var(--ink-muted);
+    margin-left: 6px;
+  }
+
+  /* Minimalist Floating Dots Pill (Heran Open Mic Signature) */
   .nav-zone {
-    position: fixed; top: 0; bottom: 64px; width: 10%;
+    position: fixed; top: 0; bottom: 60px; width: 9%;
     z-index: 20; cursor: pointer;
   }
   .nav-zone.prev { left: 0; }
@@ -591,49 +786,45 @@
 
   #dots-pill {
     position: fixed;
-    left: 50%; bottom: 20px;
+    left: 50%; bottom: 18px;
     transform: translateX(-50%);
     z-index: 50;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
+    padding: 8px 15px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.90);
-    border: 1px solid rgba(22, 21, 20, 0.10);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(22, 21, 20, 0.08);
+    box-shadow: 0 6px 20px rgba(22, 21, 20, 0.08);
   }
   #dots-pill .dot {
     width: 8px; height: 8px;
     border-radius: 999px;
     border: 0;
-    background: #C9BEB0;
+    background: #D4CBC0;
     cursor: pointer;
     transition: width 0.22s ease, background 0.22s ease;
     padding: 0;
   }
   #dots-pill .dot.active {
     width: 24px;
-    background: #161514;
+    background: var(--accent);
   }
 
   #key-hint {
     position: fixed;
-    right: 28px; bottom: 24px;
+    right: 32px; bottom: 25px;
     z-index: 45;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-subtle);
-    opacity: 0.68;
     pointer-events: none;
   }
-  body.on-dark #key-hint { color: rgba(255, 255, 255, 0.45); }
 
-  /* Optional Speaker Notes (OFF by default; press N to toggle for rehearsal) */
+  /* Optional Speaker Notes (OFF by default; press N for rehearsal) */
   #notes-bar {
-    position: fixed; left: 24px; right: 24px; bottom: 66px;
+    position: fixed; left: 24px; right: 24px; bottom: 64px;
     max-width: 900px; margin: 0 auto;
     z-index: 55;
     display: none;
@@ -676,7 +867,7 @@
     border-radius: 10px; background: var(--paper);
   }
 
-  @media (prefers-reduced-motion: reduce) { .slide, .step-card, #dots-pill .dot { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .slide, .step-col, #dots-pill .dot { transition: none; } }
   @media print {
     @page { size: 1440px 810px; margin: 0; }
     html, body { overflow: visible; background: var(--paper); }
@@ -687,7 +878,7 @@
       position: relative !important; opacity: 1 !important; pointer-events: auto !important;
       page-break-after: always; break-after: page;
     }
-    .step-card.is-dim { opacity: 1 !important; }
+    .step-col.is-dim { opacity: 1 !important; }
   }
 
 </style>
@@ -697,24 +888,24 @@
     <div id="stage">
 
   <!-- 01 封面页 -->
-  <section class="slide active" data-notes="轻松开场，停顿 1 秒：「大家好我是禾冉。今天用 6 页纸聊聊，我是怎么一个人用 Cola 把做短视频跑成一套日常工作台的。」">
+  <section class="slide active" data-notes="轻松开场，停顿 1 秒：「大家好我是禾冉。今天用 7 页纸聊聊，我是怎么一个人用 Cola 把做短视频跑成一套顺手工作台的。」">
     <div class="frame">
       <div class="top-bar">
         <div class="top-left">
           <span class="cola-logo" data-logo="orange"></span>
-          <span class="open-mic-sep">·</span>
-          <span class="open-mic-label">Open Mic</span>
+          <span class="chrome-sep">·</span>
+          <span class="chrome-label">Open Mic</span>
         </div>
-        <div class="top-right"><span class="act-tag">示例成稿</span><span class="pg-num">01 / 06</span></div>
+        <span class="pg-num">01 / 07</span>
       </div>
       <div class="cover-grid">
         <div>
-          <div class="cover-kicker">COLA OPEN MIC · 禾冉</div>
+          <div class="kicker">COLA OPEN MIC · 禾冉</div>
           <h1 class="cover-h1">如何做一个<br />爆款短视频</h1>
           <p class="cover-sub">用 Cola 把「盯热点 → 写人话 → 出视频 → 看数据」跑成<em>一条顺手的个人工作台</em></p>
-          <div class="cover-meta-row">
+          <div class="cover-meta">
             <span class="cover-pill">真实 Good Case 示范</span>
-            <span>MeetCola 社媒与视频创作者</span>
+            <span>MeetCola 社媒与视频创作者 · 2026</span>
           </div>
         </div>
         <div class="cover-co-wrap">
@@ -722,198 +913,271 @@
         </div>
       </div>
     </div>
+    <span class="slide-foot-l">COLA 开放麦 · 社媒增长闭环</span>
   </section>
 
-  <!-- 02 先看成品与演示 -->
-  <section class="slide" data-notes="直接亮接手官号 3 周的真实战绩，然后花 1 分钟播放 15 秒成片看前 2 秒反套路玩梗，再顺手扫一眼脱敏本地看板。">
+  <!-- 02 痛点与战绩 -->
+  <section class="slide" data-notes="先抛单兵创作者的真实痛点，再直接亮出接手官号 3 周的 4 个真实战绩数字，30 秒内抓牢全场注意力。">
     <div class="frame">
       <div class="top-bar">
         <div class="top-left">
           <span class="cola-logo" data-logo="orange"></span>
-          <span class="open-mic-sep">·</span>
-          <span class="open-mic-label">Open Mic</span>
+          <span class="chrome-sep">·</span>
+          <span class="chrome-label">ACT I · REAL PROOF</span>
         </div>
-        <div class="top-right"><span class="act-tag">01 · 先看成品与演示</span><span class="pg-num">02 / 06</span></div>
+        <span class="pg-num">02 / 07</span>
       </div>
-      <h2 class="h2-title">不讲玄学：接手 3 周跑出的真实数据</h2>
-      <div class="proof-grid">
-        <div class="proof-metrics">
-          <div class="pm-card lead">
-            <div class="pm-val">1.3 万</div>
-            <div class="pm-text">
-              <h4>251 粉视频号单条播放</h4>
-              <p>自然撬动 147 次转发，小号冷启动直接破圈</p>
+      <div class="kicker" style="margin-top:20px;">SELF INTRO · 先用真实数据说话</div>
+      <h2 class="h2-title">我是禾冉：一个人活成一支团队</h2>
+      <div class="s2-wrap">
+        <div class="mac-win">
+          <div class="mac-bar">
+            <div class="mac-dots"><span></span><span></span><span></span></div>
+            <span class="mac-bar-title">BEFORE · 以前单干做视频</span>
+          </div>
+          <div class="before-list">
+            <div class="bf-row"><span class="bf-idx">01</span><div class="bf-text"><strong>找选题</strong> · 刷 2 小时手机，文档还是空的</div></div>
+            <div class="bf-row"><span class="bf-idx">02</span><div class="bf-text"><strong>写口播</strong> · 张嘴全是「赋能颠覆」AI 腔</div></div>
+            <div class="bf-row"><span class="bf-idx">03</span><div class="bf-text"><strong>发出去</strong> · 剪一天 200 播，全靠撞运气</div></div>
+          </div>
+        </div>
+        <div class="metrics-2x2">
+          <div class="m-card">
+            <span class="m-kicker">视频号 · 热点实测</span>
+            <div class="m-val warm">1.3<small>万播</small></div>
+            <p class="m-desc">251 粉小号单条撬动 147 转发</p>
+          </div>
+          <div class="m-card">
+            <span class="m-kicker">抖音 · 实测完播</span>
+            <div class="m-val warm">22.7<small>% 完播</small></div>
+            <p class="m-desc">2 秒跳出压到 28.1%</p>
+          </div>
+          <div class="m-card">
+            <span class="m-kicker">小红书 · 干货条</span>
+            <div class="m-val">184<small>% 藏赞比</small></div>
+            <p class="m-desc">收藏接近点赞的 2 倍</p>
+          </div>
+          <div class="m-card">
+            <span class="m-kicker">3 周全平台累计</span>
+            <div class="m-val">10<small>万+ 播放</small></div>
+            <p class="m-desc">选题到纯 HTML 封面全在 Cola 跑通</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span class="slide-foot-l">真实后台数据 · BEFORE / AFTER</span>
+  </section>
+
+  <!-- 03 真实成品展台 -->
+  <section class="slide" data-notes="花 1 分钟直接播 15 秒实拍成片看前 2 秒反套路玩梗，再顺手扫一眼脱敏本地增长看板。">
+    <div class="frame">
+      <div class="top-bar">
+        <div class="top-left">
+          <span class="cola-logo" data-logo="orange"></span>
+          <span class="chrome-sep">·</span>
+          <span class="chrome-label">ACT I · LIVE CASE</span>
+        </div>
+        <span class="pg-num">03 / 07</span>
+      </div>
+      <div class="s3-wrap">
+        <div class="showcase-stage">
+          <div class="showcase-pills">
+            <span class="sc-pill warm">Case A · 1.3 万播</span>
+            <span class="sc-pill">Case B · 22.7% 完播</span>
+          </div>
+          <div class="artifact-win">
+            <div class="art-bar">
+              <div class="art-dots"><span></span><span></span><span></span></div>
+              <span class="art-title">cola-viral-loop · 每日成品流水线输出</span>
+            </div>
+            <div class="art-body">
+              <span class="art-cmd">$ 09:00 定时任务 → 生成今日爆款选题与音画套件</span>
+              <div><span class="art-ok">✓</span> 01_爆款选题池.md <span class="art-dim">· 去重入池 3 条，置顶 Top 1</span></div>
+              <div><span class="art-ok">✓</span> hook_3options.md <span class="art-dim">· 反手玩梗「全体坐下」118 字</span></div>
+              <div><span class="art-ok">✓</span> voice_one_track.mp3 <span class="art-dim">· SeedAudio 1.5 一轨 35.4s</span></div>
+              <div><span class="art-ok">✓</span> covers/ <span class="art-dim">· 纯 HTML 双尺寸导出 · 180px 自检 PASS</span></div>
+              <div style="margin-top:12px;" class="art-dim">---------------------------------------------</div>
+              <div class="art-hl">→ 现场演示：播 15 秒成片 + 看脱敏 5-Tab 本地看板</div>
             </div>
           </div>
-          <div class="pm-card">
-            <div class="pm-val">184%</div>
-            <div class="pm-text">
-              <h4>小红书笔记藏赞比</h4>
-              <p>抖音同素材 2 秒跳出压至 28.1%，完播 22.7%</p>
+          <span class="art-caption">视频号 1.3 万播 · 147 转发 · 36s 实战成片</span>
+        </div>
+        <div class="s3-right">
+          <div class="kicker">REAL CASE · 爆款拆解</div>
+          <h2 class="h2-title">这两条热点成片<br /><em>凭什么爆</em>？</h2>
+          <div class="hl-list">
+            <div class="hl-item"><span class="hl-num">01</span><div class="hl-text"><strong>反套路玩梗</strong> — 全网喊「全体起立」，我喊「全体坐下」</div></div>
+            <div class="hl-item"><span class="hl-num">02</span><div class="hl-text"><strong>前 2 秒甩奇观</strong> — 不念参数，直接上纯代码 3D 画面</div></div>
+            <div class="hl-item"><span class="hl-num">03</span><div class="hl-text"><strong>封面缩 180px 自检</strong> — 纯 HTML 渲染大字，手机一眼读清</div></div>
+          </div>
+          <div class="bridge-quote">接下来 3 页，拆透这套流程具体怎么在 Cola 里跑起来。</div>
+        </div>
+      </div>
+    </div>
+    <span class="slide-foot-l">实战成片 · GOOD CASE</span>
+  </section>
+
+  <!-- 04 3 步总览（按 → 逐拍点亮） -->
+  <section class="slide" data-notes="按 → 逐拍点亮 01 → 02 → 03，强调重复脏活全交给她，人只负责网感、挑钩子和审美把关。">
+    <div class="frame">
+      <div class="top-bar">
+        <div class="top-left">
+          <span class="cola-logo" data-logo="orange"></span>
+          <span class="chrome-sep">·</span>
+          <span class="chrome-label">ACT II · OVERVIEW</span>
+        </div>
+        <span class="pg-num">04 / 07</span>
+      </div>
+      <div class="kicker" style="margin-top:24px;">PRESS → STEP BY STEP · 整套工作台只抓 3 块</div>
+      <h2 class="h2-title">盯热点 · 写人话 · 出视频与复盘</h2>
+      <div class="s4-rule">3-STEP COLA NATIVE LOOP</div>
+      <div class="steps-3">
+        <div class="step-col" data-step="0">
+          <span class="step-idx">01</span>
+          <h3>定时盯热点</h3>
+          <p>Cola 定时任务每日巡逻热点并自动去重写入选题池，早起直接挑 Top 1 开拍。</p>
+          <div class="step-foot">Cola 定时任务 · 01_爆款选题池.md</div>
+        </div>
+        <div class="step-col" data-step="1">
+          <span class="step-idx">02</span>
+          <h3>挂库写人话</h3>
+          <p>挂去 AI 味规范 + 本地神评热梗库，写稿前先逼出 3 版不同切角的前 3 秒钩子。</p>
+          <div class="step-foot">去 AI 味 Skill · 本地神评弹药库</div>
+        </div>
+        <div class="step-col" data-step="2">
+          <span class="step-idx">03</span>
+          <h3>音画与复盘</h3>
+          <p>SeedAudio 1.5 一轨出声配纯 HTML 多平台封面，发后 24h 数据回流本地看板。</p>
+          <div class="step-foot">SeedAudio 1.5 · HTML 封面 · 5-Tab 看板</div>
+        </div>
+      </div>
+    </div>
+    <span class="slide-foot-l">按 → 逐拍点亮 01 → 02 → 03 · PIPELINE</span>
+  </section>
+
+  <!-- 05 核心实操 + 真实 Cola 对话气泡演示窗 -->
+  <section class="slide" data-notes="指着右侧真实对话气泡讲：写爆款口播最核心的不是长 Prompt，而是平时把好玩的神评存给 Cola，开写前先让她吐 3 版不同切角的 3 秒钩子，人挑最顺嘴的那一版。">
+    <div class="frame">
+      <div class="top-bar">
+        <div class="top-left">
+          <span class="cola-logo" data-logo="orange"></span>
+          <span class="chrome-sep">·</span>
+          <span class="chrome-label">STEP 02 · WRITE LIKE A HUMAN</span>
+        </div>
+        <span class="pg-num">05 / 07</span>
+      </div>
+      <div class="s5-wrap">
+        <div class="s5-left">
+          <div class="kicker">STEP 02 · 写人话怎么在 COLA 里跑</div>
+          <h2 class="h2-title">去 AI 味 Skill +<br />3 秒挑梗</h2>
+          <div class="action-cards">
+            <div class="act-card">
+              <div class="act-head">
+                <h3>① 装现成去 AI 味 Skill</h3>
+                <span class="act-chip">一键挂载</span>
+              </div>
+              <p>不用从零调 Prompt！给 Cola 装上现成的中文去 AI 味规范，自动清理黑话、翻译腔和新闻联播开头。</p>
+              <div class="tag-row">
+                <span class="mini-tag">说人话 (shuorenhua)</span>
+                <span class="mini-tag">精简 AI 味 (stop-slop)</span>
+              </div>
+            </div>
+            <div class="act-card">
+              <div class="act-head">
+                <h3>② 沉淀神评 &amp; 热梗库</h3>
+                <span class="act-chip dark">越用越顺嘴</span>
+              </div>
+              <p>把评论区高赞神评、生活损比喻随时存成素材库喂给 Cola，写新稿先翻库找药引，天然自带传播力。</p>
             </div>
           </div>
-          <div class="pm-card">
-            <div class="pm-val">10 万+</div>
-            <div class="pm-text">
-              <h4>3 周全平台累计播放</h4>
-              <p>选题、写稿、配音到纯 HTML 封面都在 Cola 完成</p>
+        </div>
+        <div class="chat-win">
+          <div class="mac-bar">
+            <div class="mac-dots"><span></span><span></span><span></span></div>
+            <span class="mac-bar-title">COLA · 先挑梗再写稿</span>
+          </div>
+          <div class="chat-body">
+            <div class="msg-user">新模型刚发，帮我想 3 个不无聊的前 3 秒开头，要带点梗和反差</div>
+            <div class="msg-ai-row">
+              <img class="co-avatar" data-co="avatar" alt="Cola" />
+              <div class="msg-ai">
+                <div class="ai-opt"><strong>A · 玩梗反套路</strong>：「全体坐下！喊两周全体起立腿都站麻了，本来想喷，当场连换三刀」</div>
+                <div class="ai-opt"><strong>B · 痛点损比喻</strong>：「全网都在吹参数，但我实测半小时发现真正值钱的只有这个 3D 画面」</div>
+                <div class="ai-opt"><strong>C · 情绪质问</strong>：「吹了一天到底行不行？实测 3 刀给你看真假」</div>
+              </div>
             </div>
+            <div class="msg-user">A 太顶了，写一版 35 秒口播，顺手按 120 字压字数</div>
           </div>
-        </div>
-        <div class="demo-frame">
-          <span class="demo-badge"><span class="demo-dot"></span>LIVE DEMO · 现场看两眼</span>
-          <h3>播 15 秒成片 + 看脱敏本地看板</h3>
-          <p>直接切屏看两条同素材 AB 测试成片的前 3 秒钩子，以及每天用来复盘的 5-Tab 脱敏看板。</p>
-          <ul class="demo-points">
-            <li>成片看点：前 2 秒反套路玩梗「全体坐下」+ 画面奇观</li>
-            <li>封面验收：缩到 180px 缩略图一眼看清大字主题</li>
-            <li>本地看板：选题池与神评弹药库一页打通（脱敏演示）</li>
-          </ul>
         </div>
       </div>
     </div>
+    <span class="slide-foot-l">STEP 02 · 去 AI 味 · 3 秒挑梗</span>
   </section>
 
-  <!-- 03 以前怎么卡住的 -->
-  <section class="slide" data-notes="40 秒戳中单兵做视频的真实痛点：不是没工具，而是每一步都在空转和猜盲盒；串进 Cola 后节奏一下顺了。">
+  <!-- 06 最真实的 1 个翻车与转折 -->
+  <section class="slide" data-notes="只讲最痛的这 1 个坑：刚开始直接让模型改写热点满嘴报告腔，字数也超标，发出去 2 秒划走；把字数锁死 110–130 字并换上纯 HTML 渲染封面后，数据和出片效率一起翻盘。">
     <div class="frame">
       <div class="top-bar">
         <div class="top-left">
           <span class="cola-logo" data-logo="orange"></span>
-          <span class="open-mic-sep">·</span>
-          <span class="open-mic-label">Open Mic</span>
+          <span class="chrome-sep">·</span>
+          <span class="chrome-label">ACT III · REAL FRICTION</span>
         </div>
-        <div class="top-right"><span class="act-tag">02 · 真实痛点</span><span class="pg-num">03 / 06</span></div>
+        <span class="pg-num">06 / 07</span>
       </div>
-      <h2 class="h2-title">一个人做视频，以前为什么总在空转？</h2>
-      <div class="ba-grid">
-        <div class="ba-card before">
-          <span class="ba-badge">BEFORE · 以前</span>
-          <h3>刷两小时没选题，剪一天只换 200 播</h3>
-          <ul class="ba-list">
-            <li>热点靠随缘刷手机，看到想拍时风口早就凉了</li>
-            <li>直接让 AI 写稿满嘴「赋能/颠覆」，观众 2 秒划走</li>
-            <li>配音生硬、改封面字返工慢，发完从不做数据复盘</li>
-          </ul>
+      <div class="kicker" style="margin-top:20px;">REAL TURNAROUND · 不是一句话出奇迹</div>
+      <h2 class="h2-title">踩过最痛的 1 个坑：<em>满嘴报告腔 + 封面改字慢</em></h2>
+      <div class="s6-wrap">
+        <div class="pit-card">
+          <span class="pit-badge">× 当时怎么崩的</span>
+          <h3>写稿超字数，改个封面字重做半小时</h3>
+          <p>早期 35 秒口播动辄写到 180 字导致配音超时，用生图做封面一旦想微调标题，字就乱码重来半小时。</p>
+          <div class="pit-quote">
+            <div class="err">× 「在这个史诗级 AI 时代，它正在全面赋能重塑…」</div>
+            <div style="margin-top:6px;opacity:.68;"># 实测结果：观众前 2 秒划走率飙升，改封面心态崩了</div>
+          </div>
         </div>
-        <div class="ba-card after">
-          <span class="ba-badge">AFTER · 用 Cola 之后</span>
-          <h3>把 4 步串成每天顺手运转的工作台</h3>
-          <ul class="ba-list">
-            <li>定时任务每日巡逻热点，按规则去重写进本地选题池</li>
-            <li>挂去 AI 味规范 + 评论区神评库，先挑 3 版爆款开头</li>
-            <li>一轨配音 + HTML 封面快速出片，24h 数据回流看板</li>
-          </ul>
+        <div class="fix-stack">
+          <div class="fix-card">
+            <span class="fix-badge pivot">破局动作 · 定死 2 条硬红线</span>
+            <h4>35 秒严控 110–130 字 + 改用纯 HTML 渲染封面</h4>
+            <p>把字数与黑名单写进规则，配 SeedAudio 1.5 一轨出声；文字型封面全部用纯 HTML 输出并缩到 180px 自检。</p>
+          </div>
+          <div class="fix-card win">
+            <span class="fix-badge win">✓ 反转后的真实结果</span>
+            <h4>改字秒出双尺寸，小红书藏赞比拉到 184%</h4>
+            <p>抖音 2 秒跳出压到 28.1%，251 粉视频号单条跑出 1.3 万播，从碰运气变成每周稳定产出。</p>
+          </div>
         </div>
       </div>
     </div>
+    <span class="slide-foot-l">真实踩坑与破局 · 避坑红线</span>
   </section>
 
-  <!-- 04 怎么用 Cola 跑出来的（按 → 逐拍点亮 3 步） -->
-  <section class="slide" data-notes="按 → 逐拍点亮 3 个步骤！讲清重复脏活全交给她，人只管挑钩子、定网感和盯 180px 缩略图。">
+  <!-- 07 暖纸大圆环金句收尾（1:1 复刻禾冉原版第 11 页） -->
+  <section class="slide" data-notes="真诚收口：「别 1:1 照抄别人的路，让 Cola 陪你磨出自己的节奏。感谢大家收听，欢迎 QA 交流！」">
+    <div class="ring-watermark"></div>
     <div class="frame">
       <div class="top-bar">
         <div class="top-left">
           <span class="cola-logo" data-logo="orange"></span>
-          <span class="open-mic-sep">·</span>
-          <span class="open-mic-label">Open Mic</span>
+          <span class="chrome-sep">·</span>
+          <span class="chrome-label">THANKS · Q &amp; A</span>
         </div>
-        <div class="top-right"><span class="act-tag">03 · 怎么跑出来的</span><span class="pg-num">04 / 06</span></div>
+        <span class="pg-num">07 / 07</span>
       </div>
-      <h2 class="h2-title">4 步怎么落进 Cola？只抓 3 个关键动作</h2>
-      <p class="h2-lead">把重复搜集、去腔和排版全交给她，人只把控网感、钩子和审美验收</p>
-      <div class="steps-grid">
-        <div class="step-card" data-step="0">
-          <span class="step-num">STEP 01 · 盯热点</span>
-          <h3>定时巡逻写进选题池</h3>
-          <p>用 Cola 定时任务每天抓赛道热点并自动去重入池，不用每天手动刷信息流。</p>
-          <div class="step-role"><strong>人定赛道对标</strong> → 她每日推送 Top 1</div>
-        </div>
-        <div class="step-card" data-step="1">
-          <span class="step-num">STEP 02 · 写人话</span>
-          <h3>去 AI 味 + 本地神评库</h3>
-          <p>平时刷到高赞神评和生活损比喻随时存给她，写稿前先出 3 个不同切角开头。</p>
-          <div class="step-role"><strong>人挑顺嘴一版</strong> → 她写 35 秒人话稿</div>
-        </div>
-        <div class="step-card" data-step="2">
-          <span class="step-num">STEP 03 · 出视频 &amp; 复盘</span>
-          <h3>一轨出声 + HTML 封面</h3>
-          <p>SeedAudio 1.5 一轨出声，HTML 精准出封面，发后数据回流看板。</p>
-          <div class="step-role"><strong>人盯 180px 封面</strong> → 她汇总优化建议</div>
-        </div>
-      </div>
-      <div class="step-hint">演示提示：本页按 → 键可逐拍高亮 01 → 02 → 03</div>
-    </div>
-  </section>
-
-  <!-- 05 最真实的 1 个翻车与转折 -->
-  <section class="slide" data-notes="只重点讲最痛的这 1 个坑：刚开始直接让 AI 写脚本满嘴行业报告味，发出去 2 秒就被划走；后来把平时攒的评论区神评喂给她当药引，数据一下翻盘。">
-    <div class="frame">
-      <div class="top-bar">
-        <div class="top-left">
-          <span class="cola-logo" data-logo="orange"></span>
-          <span class="open-mic-sep">·</span>
-          <span class="open-mic-label">Open Mic</span>
-        </div>
-        <div class="top-right"><span class="act-tag">04 · 真实翻车与转折</span><span class="pg-num">05 / 06</span></div>
-      </div>
-      <h2 class="h2-title">跑通前踩过最痛的 1 个坑：满嘴 AI 味没人看</h2>
-      <p class="h2-lead">光有自动选题和好画质还不够，前 3 秒一旦像念报告，观众直接划走</p>
-      <div class="turnaround-grid">
-        <div class="ta-card">
-          <span class="ta-tag fail">当时怎么崩的</span>
-          <h3>前 3 秒满嘴「赋能/颠覆」</h3>
-          <p>最初直接让模型把热点改写成口播稿，听起来像在读新闻通稿，35 秒稿还常超字数，完播率惨不忍睹。</p>
-        </div>
-        <div class="ta-arrow">→</div>
-        <div class="ta-card">
-          <span class="ta-tag pivot">换了什么思路</span>
-          <h3>喂神评库 + 先挑 3 版钩子</h3>
-          <p>平时刷到好玩比喻随手丢给 Cola 存进本地热梗库；写新稿前强制先出 3 版开头，并锁死 35 秒口播 110–130 字。</p>
-        </div>
-        <div class="ta-arrow">→</div>
-        <div class="ta-card win">
-          <span class="ta-tag win">反转后的结果</span>
-          <h3>反手玩梗直接破圈</h3>
-          <p>全网喊「全体起立」时反手玩梗「全体坐下」，抖音 2 秒跳出压到 28.1%，251 粉视频号单条跑出 1.3 万播。</p>
+      <div class="s7-body">
+        <div class="kicker">THANKS · Q &amp; A</div>
+        <h2 class="s7-quote">别 1:1 照抄别人的路，<br />让 Cola 陪你<em>磨出自己的节奏</em></h2>
+        <p class="s7-sub">这套流程只是一个入口——把你真正喜欢的事、审美和真实日常放进来，让 Cola 陪你慢慢打磨出属于你的创作方式。</p>
+        <div class="s7-pills">
+          <span class="s7-pill">平时就攒神评库</span>
+          <span class="s7-pill">封面缩 180px 自检</span>
+          <span class="s7-sign">禾冉 · 欢迎提问交流</span>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- 06 一句话心法 & 致谢 -->
-  <section class="slide is-dark" data-notes="真诚收口：「没必要 1:1 照抄任何人的路径，把你真正喜欢的事放进来，让 Cola 陪你磨出自己的节奏。感谢大家，欢迎交流！」">
-    <div class="frame">
-      <div class="top-bar">
-        <div class="top-left">
-          <span class="cola-logo" data-logo="white"></span>
-          <span class="open-mic-sep" style="opacity:.35">·</span>
-          <span class="open-mic-label">Open Mic</span>
-        </div>
-        <div class="top-right"><span class="act-tag">Q &amp; A · 欢迎交流</span><span class="pg-num">06 / 06</span></div>
-      </div>
-      <div class="closing-wrap">
-        <p class="closing-quote">“别 1:1 照抄别人的路——把你真正喜欢的事放进来，让 Cola 陪你磨出自己的节奏。”</p>
-        <div class="closing-tips">
-          <div class="ct-item">
-            <h4>01 · 平时就攒神评和热梗</h4>
-            <p>别等写稿才憋幽默感，刷到好玩比喻随手丢给她记下来。</p>
-          </div>
-          <div class="ct-item">
-            <h4>02 · 封面先缩 180px 看一眼</h4>
-            <p>用纯 HTML 渲染改字快，缩到手机列表大小还清楚才算过关。</p>
-          </div>
-          <div class="ct-item">
-            <h4>03 · 先跑通小闭环再慢慢加料</h4>
-            <p>不用一步到位做大系统，先拿一条真视频跑通全流程最实在。</p>
-          </div>
-        </div>
-        <div class="closing-foot">
-          <span><strong>禾冉</strong> · 感谢收听，欢迎提问交流</span>
-          <span style="font-family:var(--mono);font-size:14px;opacity:.55">colaos.ai</span>
-        </div>
-      </div>
-    </div>
+    <span class="slide-foot-l">COLA 开放麦 · 如何做一个爆款短视频</span>
   </section>
 
     </div>
@@ -924,8 +1188,8 @@
 
   <div id="notes-bar" role="region" aria-label="演讲者提词备注">
     <div class="notes-head">
-      <span id="notes-slide-meta">第 01 / 06 页</span>
-      <span>仅作彩排参考 · 上台共享屏幕前按 N 关闭</span>
+      <span id="notes-slide-meta">第 01 / 07 页</span>
+      <span>仅作彩排参考 · 上台投屏前按 N 关闭</span>
     </div>
     <div id="notes-text"></div>
   </div>
@@ -937,21 +1201,19 @@
 (function(){
   const COLA_ASSETS = {
     orange: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjg5IiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMTE3IDk1IDEyODkgNTEyIj48c3ZnIHg9IjExNyIgeT0iOTUiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMF85MTFfMzYxKSI+CjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjU2IiBmaWxsPSIjRjg4RjM4Ii8+CjxtYXNrIGlkPSJtYXNrMF85MTFfMzYxIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iOTUiIHk9IjEwNiIgd2lkdGg9IjMzMiIgaGVpZ2h0PSIzMzIiPgo8cGF0aCBkPSJNMjU5LjgyMyA0MzcuNTk5QzM1MS4xNzYgNDM4LjI4IDQyNS43ODQgMzY0Ljc3NiA0MjYuNDY1IDI3My40MjNDNDI3LjE0NiAxODIuMDcxIDM1My42NDIgMTA3LjQ2MiAyNjIuMjg5IDEwNi43ODJDMTcwLjkzNiAxMDYuMTAxIDk2LjMyNzkgMTc5LjYwNSA5NS42NDcxIDI3MC45NThDOTQuOTY2MiAzNjIuMzExIDE2OC40NyA0MzYuOTE5IDI1OS44MjMgNDM3LjU5OVoiIGZpbGw9IndoaXRlIi8+CjwvbWFzaz4KPGcgbWFzaz0idXJsKCNtYXNrMF85MTFfMzYxKSI+CjxwYXRoIGQ9Ik0yMDQuMTE5IDQyMy4zOTNDMjAwLjU2NSAzOTkuODE1IDIxNi43OTcgMzc3LjgyIDI0MC4zNzUgMzc0LjI2NUwyODguMTkgMzY3LjA1N0MzMTEuNzY4IDM2My41MDMgMzMzLjc2MyAzNzkuNzM1IDMzNy4zMTggNDAzLjMxM0MzNDAuODcyIDQyNi44OTEgMzI0LjY0IDQ0OC44ODcgMzAxLjA2MiA0NTIuNDQxTDI1My4yNDcgNDU5LjY0OUMyMjkuNjY5IDQ2My4yMDQgMjA3LjY3NCA0NDYuOTcyIDIwNC4xMTkgNDIzLjM5M1oiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yMzcuNzI4IDQxNy4xOTRDMjQxLjY5NyAzOTkuNTEyIDIzNC4yNjMgMzgzLjI1IDIyMS4xMjMgMzgwLjg3MUMyMDcuOTg0IDM3OC40OTIgMTk0LjExNSAzOTAuODk3IDE5MC4xNDYgNDA4LjU3OUMxODYuMTc4IDQyNi4yNjEgMTkzLjYxMiA0NDIuNTI0IDIwNi43NTEgNDQ0LjkwM0MyMTkuODkxIDQ0Ny4yODIgMjMzLjc1OSA0MzQuODc2IDIzNy43MjggNDE3LjE5NFoiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0zMDQuNDk3IDQwNy4xMjlDMjk1LjQ5MiAzOTEuNDAzIDI5Ny44MDIgMzczLjY3MSAzMDkuNjU2IDM2Ny41MjRDMzIxLjUxIDM2MS4zNzcgMzM4LjQxOSAzNjkuMTQzIDM0Ny40MjQgMzg0Ljg2OUMzNTYuNDI5IDQwMC41OTUgMzU0LjEyIDQxOC4zMjcgMzQyLjI2NiA0MjQuNDczQzMzMC40MTIgNDMwLjYyIDMxMy41MDIgNDIyLjg1NSAzMDQuNDk3IDQwNy4xMjlaIiBmaWxsPSJ3aGl0ZSIvPgo8L2c+CjxwYXRoIGQ9Ik0yMzguMTg2IDEzMy42MzdDMjc3LjcyNyAxMjcuNjc2IDMxMC40MTggMTMyLjgxOCAzMzUuMTc5IDE0OC41OUMzMzcuNjI1IDE0Ni44ODMgMzQwLjE5IDE0NS4yOTQgMzQyLjg3MSAxNDMuODM0QzM4Mi4yMzkgMTIyLjM5NSA0MzEuNTM0IDEzNi45MjcgNDUyLjk3NCAxNzYuMjk1TDQ1NC42MjYgMTc5LjMyOEM0NzYuMDY2IDIxOC42OTYgNDYxLjUzMyAyNjcuOTkxIDQyMi4xNjUgMjg5LjQzMkM0MTAuMTMzIDI5NS45ODQgMzk3LjE3MyAyOTkuMTc1IDM4NC4zNjUgMjk5LjMyNUMzODEuMTM3IDMxMS43NzIgMzc1LjYzIDMyMy41NTkgMzY3LjQxOCAzMzQuNjk2QzM0OC42MzcgMzU5LjQ1MiAzMTguNjE2IDM3My4wMDYgMjc1LjI1NyAzNzkuNTQzQzIzMS44OTggMzg2LjA3OSAxOTkuMjE1IDM4MS45NzggMTczLjk3IDM2My44NTlDMTYyLjg1OCAzNTUuNjUxIDE1NC4xMyAzNDYuMDMgMTQ3LjM4MSAzMzUuMTFDMTM1LjIxMiAzMzguNjM4IDEyMi4wMzYgMzM5LjM2MyAxMDguNzU3IDMzNi42NzlDNjQuODE4MSAzMjcuNzk3IDM2LjM5ODcgMjg0Ljk3OCA0NS4yNzkzIDI0MS4wMzlMNDUuOTYzIDIzNy42NTRDNTQuODQ0NCAxOTMuNzE1IDk3LjY2NDIgMTY1LjI5NSAxNDEuNjAzIDE3NC4xNzZDMTQ0LjQ4OCAxNzQuNzU5IDE0Ny4zMDUgMTc1LjQ4OSAxNTAuMDUgMTc2LjM1NUMxNjkuMDY2IDE1NC4wNzggMTk4Ljc0MiAxMzkuNTgzIDIzOC4xODYgMTMzLjYzN1oiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yNTkuOTk4IDM0NS41MTVDMjYzLjQ3NCAzNTIuNDQzIDI3OC41MjggMzUwLjE3NCAyNzkuODA3IDM0Mi41MjkiIHN0cm9rZS13aWR0aD0iNS41MjYzMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9IiNGODhGMzgiLz4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlMF85MTFfMzYxIiBmaWxsPSIjRjg4RjM4Ii8+CjxtYXNrIGlkPSJzdHJva2UxXzkxMV8zNjEiIGZpbGw9IndoaXRlIj4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlMF85MTFfMzYxIi8+CjwvbWFzaz4KPHBhdGggZD0iTTMzNy45OTYgMjc0LjM3NkMzMzguOTYzIDI4MC43OSAzMzUuOTI0IDI4Ni41NjUgMzMxLjIwOCAyODcuMjc2QzMyNi40OTMgMjg3Ljk4NyAzMjEuODg2IDI4My4zNjQgMzIwLjkyIDI3Ni45NTFDMzE5Ljk1MyAyNzAuNTM3IDMyMi45OTEgMjY0Ljc2MiAzMjcuNzA3IDI2NC4wNTFDMzMyLjQyMyAyNjMuMzQgMzM3LjAyOSAyNjcuOTYzIDMzNy45OTYgMjc0LjM3NloiIHN0cm9rZS13aWR0aD0iMi44MTk1NSIgc3Ryb2tlPSIjRjg4RjM4IiBtYXNrPSJ1cmwoI3N0cm9rZTFfOTExXzM2MSkiLz4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlMl85MTFfMzYxIiBmaWxsPSIjRjg4RjM4Ii8+CjxtYXNrIGlkPSJzdHJva2UzXzkxMV8zNjEiIGZpbGw9IndoaXRlIj4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlMl85MTFfMzYxIi8+CjwvbWFzaz4KPHBhdGggZD0iTTI1NS4wMDMgMjYyLjUzNUMyNzQuMzM5IDI1OC4wMjIgMjgzLjE3MiAyNzUuMDMzIDI4Ni45MTEgMjg4Ljg0QzI5MS42MjggMzA2LjI2NSAyOTUuMDk4IDMyNy4xMDMgMjcwLjU1MiAzMzMuMzUzQzI1Ny4xMDQgMzM2LjQwMiAyNDQuOTY0IDMzMC43NjkgMjQwLjk5NiAzMTguOTc1QzIzNS41NzQgMzAyLjg1OSAyMzIuNjc3IDI2OS45NTYgMjU1LjAwMyAyNjIuNTM1WiIgc3Ryb2tlLXdpZHRoPSIxLjM4MTU4IiBzdHJva2U9IiNGODhGMzgiIG1hc2s9InVybCgjc3Ryb2tlM185MTFfMzYxKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2U0XzkxMV8zNjEiIGZpbGw9IiNGODhGMzgiLz4KPG1hc2sgaWQ9InN0cm9rZTVfOTExXzM2MSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMTgwLjI3OCIgeT0iMjgxLjEyNCIgd2lkdGg9IjI0Ljc5MDIiIGhlaWdodD0iMjkuODI4OCIgZmlsbD0iYmxhY2siPgo8cmVjdCBmaWxsPSJ3aGl0ZSIgeD0iMTgwLjI3OCIgeT0iMjgxLjEyNCIgd2lkdGg9IjI0Ljc5MDIiIGhlaWdodD0iMjkuODI4OCIvPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2U0XzkxMV8zNjEiLz4KPC9tYXNrPgo8cGF0aCBkPSJNMjAxLjM4MiAyOTQuOTcyQzIwMi4zNDggMzAxLjM4NSAxOTkuMzEgMzA3LjE2IDE5NC41OTQgMzA3Ljg3MUMxODkuODc4IDMwOC41ODIgMTg1LjI3MiAzMDMuOTYgMTg0LjMwNSAyOTcuNTQ2QzE4My4zMzggMjkxLjEzMyAxODYuMzc3IDI4NS4zNTggMTkxLjA5MyAyODQuNjQ3QzE5NS44MDkgMjgzLjkzNiAyMDAuNDE1IDI4OC41NTkgMjAxLjM4MiAyOTQuOTcyWiIgc3Ryb2tlLXdpZHRoPSIyLjgxOTU1IiBzdHJva2U9IiNGODhGMzgiIG1hc2s9InVybCgjc3Ryb2tlNV85MTFfMzYxKSIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzkxMV8zNjEiPgo8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPHBhdGggaWQ9InN0cm9rZTBfOTExXzM2MSIgZD0iTTMzNy45OTYgMjc0LjM3NkMzMzguOTYzIDI4MC43OSAzMzUuOTI0IDI4Ni41NjUgMzMxLjIwOCAyODcuMjc2QzMyNi40OTMgMjg3Ljk4NyAzMjEuODg2IDI4My4zNjQgMzIwLjkyIDI3Ni45NTFDMzE5Ljk1MyAyNzAuNTM3IDMyMi45OTEgMjY0Ljc2MiAzMjcuNzA3IDI2NC4wNTFDMzMyLjQyMyAyNjMuMzQgMzM3LjAyOSAyNjcuOTYzIDMzNy45OTYgMjc0LjM3NloiLz4KPHBhdGggaWQ9InN0cm9rZTJfOTExXzM2MSIgZD0iTTI1NS4wMDMgMjYyLjUzNUMyNzQuMzM5IDI1OC4wMjIgMjgzLjE3MiAyNzUuMDMzIDI4Ni45MTEgMjg4Ljg0QzI5MS42MjggMzA2LjI2NSAyOTUuMDk4IDMyNy4xMDMgMjcwLjU1MiAzMzMuMzUzQzI1Ny4xMDQgMzM2LjQwMiAyNDQuOTY0IDMzMC43NjkgMjQwLjk5NiAzMTguOTc1QzIzNS41NzQgMzAyLjg1OSAyMzIuNjc3IDI2OS45NTYgMjU1LjAwMyAyNjIuNTM1WiIvPgo8cGF0aCBpZD0ic3Ryb2tlNF85MTFfMzYxIiBkPSJNMjAxLjM4MiAyOTQuOTcyQzIwMi4zNDggMzAxLjM4NSAxOTkuMzEgMzA3LjE2IDE5NC41OTQgMzA3Ljg3MUMxODkuODc4IDMwOC41ODIgMTg1LjI3MiAzMDMuOTYgMTg0LjMwNSAyOTcuNTQ2QzE4My4zMzggMjkxLjEzMyAxODYuMzc3IDI4NS4zNTggMTkxLjA5MyAyODQuNjQ3QzE5NS44MDkgMjgzLjkzNiAyMDAuNDE1IDI4OC41NTkgMjAxLjM4MiAyOTQuOTcyWiIvPgo8L2RlZnM+Cjwvc3ZnPgo8c3ZnIHg9IjcyNSIgeT0iMjE3LjUiIHdpZHRoPSI2ODEiIGhlaWdodD0iMjY3IiB2aWV3Qm94PSIwIDAgNjgxIDI2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwNS40MTEgMjY3QzgyLjUyNTQgMjY3IDYzLjIyMzMgMjYxLjY4MyA0Ny41MDQxIDI1MS4wNDlDMzEuNzg1IDI0MC40MTYgMTkuODgwMSAyMjUuNjIxIDExLjc4OTMgMjA2LjY2NUMzLjkyOTc4IDE4Ny40NzggMCAxNjUuMDU1IDAgMTM5LjM5NUMwIDExNC40MjkgNC4xNjA5NSA5Mi40Njc1IDEyLjQ4MjggNzMuNTExN0MyMS4wMzU5IDU0LjMyNDcgMzMuNTE4NyAzOS40MTQzIDQ5LjkzMTMgMjguNzgwNUM2Ni41NzUxIDE3LjkxNTYgODcuMDMzMSAxMi40ODMxIDExMS4zMDUgMTIuNDgzMUMxMjcuMDI0IDEyLjQ4MzEgMTQwLjA4NSAxNC4yMTY5IDE1MC40ODggMTcuNjg0NEMxNjAuODkgMjAuOTIwOCAxNjguNjM0IDI1LjU0NDIgMTczLjcxOSAzMS41NTQ2QzE3OC44MDUgMzcuMzMzOCAxODEuMzQ4IDQzLjkyMjEgMTgxLjM0OCA1MS4zMTk1QzE4MS4zNDggNTguNzE2OSAxNzguNDU4IDY0LjYxMTcgMTcyLjY3OSA2OS4wMDM5QzE2Ni45IDczLjM5NjEgMTU5LjczNCA3NS41OTIyIDE1MS4xODEgNzUuNTkyMkMxNTEuMTgxIDY4LjQyNiAxNDkuOTEgNjEuNDkwOSAxNDcuMzY3IDU0Ljc4N0MxNDQuODI0IDQ3Ljg1MiAxNDAuNTQ4IDQyLjE4ODMgMTM0LjUzNyAzNy43OTYxQzEyOC43NTggMzMuMTcyNyAxMjAuNzgzIDMwLjg2MTEgMTEwLjYxMiAzMC44NjExQzkzLjI3NDUgMzAuODYxMSA3OS4yODkxIDM1LjEzNzcgNjguNjU1NiA0My42OTA5QzU4LjAyMjEgNTIuMDEzIDUwLjI3ODEgNjQuMjY0OSA0NS40MjM3IDgwLjQ0NjhDNDAuODAwNCA5Ni42Mjg2IDM4LjQ4ODggMTE2LjI3OCAzOC40ODg4IDEzOS4zOTVDMzguNDg4OCAxNTkuOTY5IDQwLjkxNiAxNzguMjMxIDQ1Ljc3MDQgMTk0LjE4MkM1MC44NTYgMjA5LjkwMSA1OC43MTU2IDIyMi4xNTMgNjkuMzQ5MSAyMzAuOTM4Qzc5Ljk4MjYgMjM5LjcyMiA5My43MzY5IDI0NC4xMTQgMTEwLjYxMiAyNDQuMTE0QzEyMS45MzkgMjQ0LjExNCAxMzEuNTMyIDI0Mi43MjcgMTM5LjM5MiAyMzkuOTUzQzE0Ny4yNTEgMjM3LjE3OSAxNTMuODM5IDIzMy41OTYgMTU5LjE1NiAyMjkuMjA0QzE2NC43MDQgMjI0LjU4MSAxNjkuNDQzIDIxOS43MjYgMTczLjM3MyAyMTQuNjRDMTc1LjIyMiAyMTUuNzk2IDE3Ni43MjUgMjE3LjUzIDE3Ny44OCAyMTkuODQyQzE3OS4yNjcgMjIxLjkyMiAxNzkuOTYxIDIyNC42OTYgMTc5Ljk2MSAyMjguMTY0QzE3OS45NjEgMjMyLjU1NiAxNzguNDU4IDIzNy4wNjQgMTc1LjQ1MyAyNDEuNjg3QzE3Mi40NDggMjQ2LjA3OSAxNjcuOTQgMjUwLjI0IDE2MS45MyAyNTQuMTdDMTU1LjkyIDI1Ny44NjkgMTQ4LjE3NiAyNjAuOTkgMTM4LjY5OCAyNjMuNTMyQzEyOS40NTIgMjY1Ljg0NCAxMTguMzU2IDI2NyAxMDUuNDExIDI2N1oiIGZpbGw9IiNGODhGMzgiLz4KPHBhdGggZD0iTTI5Mi43NDMgMjY3QzI2Ny43NzcgMjY3IDI0OC4xMjggMjU5LjAyNSAyMzMuNzk2IDI0My4wNzRDMjE5LjQ2NCAyMjcuMTIzIDIxMi4yOTggMjAyLjg1MSAyMTIuMjk4IDE3MC4yNTZDMjEyLjI5OCAxMzcuODkyIDIxOS4xMTcgMTEzLjg1MSAyMzIuNzU2IDk4LjEzMTJDMjQ2LjYyNSA4Mi4xODA1IDI2Ni45NjggNzQuMjA1MiAyOTMuNzgzIDc0LjIwNTJDMzE4Ljc0OSA3NC4yMDUyIDMzOC4zOTcgODIuMTgwNSAzNTIuNzMgOTguMTMxMkMzNjcuMDYyIDExMy44NTEgMzc0LjIyOCAxMzcuODkyIDM3NC4yMjggMTcwLjI1NkMzNzQuMjI4IDIwMi44NTEgMzY3LjI5MyAyMjcuMTIzIDM1My40MjMgMjQzLjA3NEMzMzkuNzg0IDI1OS4wMjUgMzE5LjU1OCAyNjcgMjkyLjc0MyAyNjdaTTI5My40MzYgMjQ4Ljk2OUMzMDQuOTk0IDI0OC45NjkgMzE0LjI0MSAyNDYuMDc5IDMyMS4xNzYgMjQwLjNDMzI4LjExMSAyMzQuMjkgMzMzLjA4MSAyMjUuMzkgMzM2LjA4NiAyMTMuNkMzMzkuMDkxIDIwMS44MSAzNDAuNTkzIDE4Ny4zNjIgMzQwLjU5MyAxNzAuMjU2QzM0MC41OTMgMTUyLjkxOCAzMzguOTc1IDEzOC41ODYgMzM1LjczOSAxMjcuMjU4QzMzMi43MzQgMTE1LjcgMzI3Ljc2NCAxMDcuMDMxIDMyMC44MjkgMTAxLjI1MkMzMTMuODk0IDk1LjQ3MjcgMzA0LjY0OCA5Mi41ODMxIDI5My4wODkgOTIuNTgzMUMyODEuNTMxIDkyLjU4MzEgMjcyLjI4NSA5NS40NzI3IDI2NS4zNSAxMDEuMjUyQzI1OC40MTUgMTA3LjAzMSAyNTMuNDQ1IDExNS43IDI1MC40NCAxMjcuMjU4QzI0Ny40MzQgMTM4LjU4NiAyNDUuOTMyIDE1Mi45MTggMjQ1LjkzMiAxNzAuMjU2QzI0NS45MzIgMTg3LjM2MiAyNDcuNDM0IDIwMS44MSAyNTAuNDQgMjEzLjZDMjUzLjY3NiAyMjUuMzkgMjU4Ljc2MiAyMzQuMjkgMjY1LjY5NiAyNDAuM0MyNzIuNjMxIDI0Ni4wNzkgMjgxLjg3OCAyNDguOTY5IDI5My40MzYgMjQ4Ljk2OVoiIGZpbGw9IiNGODhGMzgiLz4KPHBhdGggZD0iTTM5Ny44NTggMjYzLjUzMlYyNDguOTY5SDQwMi4zNjZDNDA3LjY4MiAyNDguOTY5IDQxMi40MjEgMjQ4LjM5MSA0MTYuNTgyIDI0Ny4yMzVDNDIwLjk3NCAyNDYuMDc5IDQyNC40NDIgMjQzLjc2OCA0MjYuOTg1IDI0MC4zQzQyOS41MjcgMjM2LjYwMSA0MzAuNzk5IDIzMS4xNjkgNDMwLjc5OSAyMjQuMDAzVjM4LjE0MjlDNDMwLjc5OSAzMS4yMDc4IDQyOS40MTIgMjYuMTIyMSA0MjYuNjM4IDIyLjg4NTdDNDI0LjA5NSAxOS40MTgyIDQyMC42MjggMTcuMjIyMSA0MTYuMjM1IDE2LjI5NzRDNDEyLjA3NCAxNS4xNDE2IDQwNy40NTEgMTQuNTYzNiA0MDIuMzY2IDE0LjU2MzZIMzk3Ljg1OFYwSDQ2My4zOTNWMjI0LjAwM0M0NjMuMzkzIDIzMS4xNjkgNDY0LjY2NCAyMzYuNjAxIDQ2Ny4yMDcgMjQwLjNDNDY5Ljc1IDI0My43NjggNDczLjIxNyAyNDYuMDc5IDQ3Ny42MDkgMjQ3LjIzNUM0ODIuMDAxIDI0OC4zOTEgNDg2Ljc0IDI0OC45NjkgNDkxLjgyNiAyNDguOTY5SDQ5Ni4zMzRWMjYzLjUzMkgzOTcuODU4WiIgZmlsbD0iI0Y4OEYzOCIvPgo8cGF0aCBkPSJNNTcxLjc3NSAyNjdDNTYxLjYwNCAyNjcgNTUyLjM1NyAyNjUuMDM1IDU0NC4wMzYgMjYxLjEwNUM1MzUuOTQ1IDI1Ni45NDQgNTI5LjU4OCAyNTAuODE4IDUyNC45NjUgMjQyLjcyN0M1MjAuMzQxIDIzNC40MDUgNTE4LjAzIDIyNC4wMDMgNTE4LjAzIDIxMS41MTlDNTE4LjAzIDE5My4wMjYgNTI0LjUwMiAxNzkuMzg3IDUzNy40NDcgMTcwLjYwM0M1NTAuNjI0IDE2MS44MTggNTcwLjUwNCAxNTYuOTY0IDU5Ny4wODggMTU2LjAzOUw2MjUuODY3IDE1NC45OTlWMTM0LjE5NEM2MjUuODY3IDEyNS44NzEgNjI1LjE3NCAxMTguNTkgNjIzLjc4NyAxMTIuMzQ4QzYyMi40IDEwNS44NzUgNjE5LjM5NSAxMDAuNzkgNjE0Ljc3MiA5Ny4wOTA5QzYxMC4xNDggOTMuMzkyMiA2MDMuMDk4IDkxLjU0MjkgNTkzLjYyIDkxLjU0MjlDNTg0LjgzNiA5MS41NDI5IDU3OC4xMzIgOTMuMTYxIDU3My41MDkgOTYuMzk3NEM1NjguODg2IDk5LjYzMzggNTY1Ljc2NSAxMDQuMTQyIDU2NC4xNDcgMTA5LjkyMUM1NjIuNzYgMTE1LjQ2OSA1NjIuMDY2IDEyMS45NDIgNTYyLjA2NiAxMjkuMzM5QzU1Mi4zNTcgMTI5LjMzOSA1NDQuOTYgMTI3LjcyMSA1MzkuODc1IDEyNC40ODRDNTM1LjAyIDEyMS4wMTcgNTMyLjU5MyAxMTUuMzUzIDUzMi41OTMgMTA3LjQ5NEM1MzIuNTkzIDk5LjQwMjYgNTM1LjM2NyA5Mi45Mjk5IDU0MC45MTUgODguMDc1M0M1NDYuNjk0IDgzLjIyMDggNTU0LjMyMiA3OS43NTMzIDU2My44IDc3LjY3MjdDNTczLjI3OCA3NS4zNjExIDU4My42OCA3NC4yMDUyIDU5NS4wMDcgNzQuMjA1MkM2MTYuMjc0IDc0LjIwNTIgNjMyLjEwOSA3OC43MTMgNjQyLjUxMSA4Ny43Mjg2QzY1My4xNDUgOTYuNzQ0MiA2NTguNDYyIDExMi4yMzIgNjU4LjQ2MiAxMzQuMTk0VjIyNC4wMDNDNjU4LjQ2MiAyMzAuNDc1IDY1OS4xNTUgMjM1LjU2MSA2NjAuNTQyIDIzOS4yNkM2NjEuOTI5IDI0Mi43MjcgNjY0LjI0MSAyNDUuMjcgNjY3LjQ3NyAyNDYuODg4QzY3MC43MTMgMjQ4LjI3NSA2NzQuODc0IDI0OC45NjkgNjc5Ljk2IDI0OC45NjlINjgxVjI2My41MzJINjM0LjE4OUw2MjguNjQxIDIzMy43MTJINjI1Ljg2N0M2MjEuMDEzIDI0MC4xODQgNjE2LjI3NCAyNDUuOTY0IDYxMS42NTEgMjUxLjA0OUM2MDcuMDI4IDI1NS45MDQgNjAxLjU5NSAyNTkuODM0IDU5NS4zNTQgMjYyLjgzOUM1ODkuMzQ0IDI2NS42MTMgNTgxLjQ4NCAyNjcgNTcxLjc3NSAyNjdaTTU3OS43NSAyNDUuNTAxQzU4OS4yMjggMjQ1LjUwMSA1OTcuMzE5IDI0My41MzYgNjA0LjAyMyAyMzkuNjA3QzYxMC45NTcgMjM1LjY3NyA2MTYuMjc0IDIzMC4xMjkgNjE5Ljk3MyAyMjIuOTYyQzYyMy45MDMgMjE1LjU2NSA2MjUuODY3IDIwNy4wMTIgNjI1Ljg2NyAxOTcuMzAzVjE2OS4yMTZMNjAzLjY3NiAxNzAuMjU2QzU5MC40OTkgMTcwLjcxOCA1ODAuMDk3IDE3Mi42ODMgNTcyLjQ2OSAxNzYuMTUxQzU2NS4wNzEgMTc5LjYxOCA1NTkuNzU1IDE4NC40NzMgNTU2LjUxOCAxOTAuNzE0QzU1My4yODIgMTk2LjcyNSA1NTEuNjY0IDIwNC4yMzggNTUxLjY2NCAyMTMuMjUzQzU1MS42NjQgMjIwLjQxOSA1NTIuNzA0IDIyNi40MyA1NTQuNzg1IDIzMS4yODRDNTU2Ljg2NSAyMzUuOTA4IDU1OS45ODYgMjM5LjQ5MSA1NjQuMTQ3IDI0Mi4wMzRDNTY4LjMwOCAyNDQuMzQ1IDU3My41MDkgMjQ1LjUwMSA1NzkuNzUgMjQ1LjUwMVoiIGZpbGw9IiNGODhGMzgiLz4KPC9zdmc+Cjwvc3ZnPg==",
-    white:  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjg5IiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMTE3IDk1IDEyODkgNTEyIj48c3ZnIHg9IjEzMiIgeT0iNjgiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CjxtYXNrIGlkPSJtYXNrMF85MTFfMzMxIiBzdHlsZT0ibWFzay10eXBlOmx1bWluYW5jZSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iOTUiIHk9IjEwNiIgd2lkdGg9IjMzMiIgaGVpZ2h0PSIzMzIiPgo8cGF0aCBkPSJNMjU5LjgyNSA0MzcuNkMzNTEuMTc4IDQzOC4yODEgNDI1Ljc4NiAzNjQuNzc2IDQyNi40NjYgMjczLjQyNEM0MjcuMTQ3IDE4Mi4wNzEgMzUzLjY0MyAxMDcuNDYzIDI2Mi4yOSAxMDYuNzgyQzE3MC45MzcgMTA2LjEwMSA5Ni4zMjk0IDE3OS42MDUgOTUuNjQ4NiAyNzAuOTU4Qzk0Ljk2NzcgMzYyLjMxMSAxNjguNDcyIDQzNi45MTkgMjU5LjgyNSA0MzcuNloiIGZpbGw9IndoaXRlIi8+CjwvbWFzaz4KPGcgbWFzaz0idXJsKCNtYXNrMF85MTFfMzMxKSI+CjxwYXRoIGQ9Ik0yMDQuMTIgNDIzLjM5M0MyMDAuNTY2IDM5OS44MTUgMjE2Ljc5OCAzNzcuODE5IDI0MC4zNzYgMzc0LjI2NUwyODguMTkxIDM2Ny4wNTdDMzExLjc2OSAzNjMuNTAyIDMzMy43NjQgMzc5LjczNCAzMzcuMzE5IDQwMy4zMTNDMzQwLjg3MyA0MjYuODkxIDMyNC42NDEgNDQ4Ljg4NiAzMDEuMDYzIDQ1Mi40NDFMMjUzLjI0OCA0NTkuNjQ5QzIyOS42NyA0NjMuMjAzIDIwNy42NzUgNDQ2Ljk3MSAyMDQuMTIgNDIzLjM5M1oiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yMzcuNzI5IDQxNy4xOTRDMjQxLjY5OCAzOTkuNTEyIDIzNC4yNjQgMzgzLjI0OSAyMjEuMTI0IDM4MC44N0MyMDcuOTg1IDM3OC40OTEgMTk0LjExNiAzOTAuODk3IDE5MC4xNDcgNDA4LjU3OUMxODYuMTc5IDQyNi4yNjEgMTkzLjYxMyA0NDIuNTIzIDIwNi43NTIgNDQ0LjkwMkMyMTkuODkyIDQ0Ny4yODEgMjMzLjc2IDQzNC44NzYgMjM3LjcyOSA0MTcuMTk0WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTMwNC40OTggNDA3LjEyOEMyOTUuNDkzIDM5MS40MDIgMjk3LjgwMiAzNzMuNjcxIDMwOS42NTYgMzY3LjUyNEMzMjEuNTEgMzYxLjM3NyAzMzguNDIgMzY5LjE0MiAzNDcuNDI1IDM4NC44NjhDMzU2LjQzIDQwMC41OTUgMzU0LjEyMSA0MTguMzI2IDM0Mi4yNjcgNDI0LjQ3M0MzMzAuNDEzIDQzMC42MiAzMTMuNTAzIDQyMi44NTQgMzA0LjQ5OCA0MDcuMTI4WiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8cGF0aCBkPSJNMjM4LjE4NiAxMzMuNjM3QzE4OC4xNTYgMTQxLjE3OSAxNTMuODQ0IDE2Mi40NzMgMTM3LjA2MSAxOTUuOTU3QzEyNS4wNDUgMjIwLjMzOCAxMjQuNTU4IDI0OC43ODUgMTI5Ljg4MSAyODQuMDk0QzEzNC45MTkgMzE3LjUxMiAxNDcuODY4IDM0NC41NzkgMTczLjk3IDM2My44NTlDMTk5LjIxNSAzODEuOTc4IDIzMS44OTggMzg2LjA3OSAyNzUuMjU3IDM3OS41NDNDMzE4LjYxNiAzNzMuMDA2IDM0OC42MzcgMzU5LjQ1MiAzNjcuNDE5IDMzNC42OTZDMzg2LjY3NyAzMDguNTc4IDM5MS4wNzEgMjc4Ljg5NyAzODYuMDMzIDI0NS40NzlDMzgwLjcxIDIxMC4xNjkgMzcxLjg1OCAxODMuMTMgMzUzLjE4OSAxNjMuMzc1QzMyNy4yOCAxMzYuMzI3IDI4OC4yMTUgMTI2LjA5NSAyMzguMTg2IDEzMy42MzdaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzEwLjQxIDI1My45MzdDMjg4Ljk3IDIxNC41NjkgMzAzLjUwMyAxNjUuMjc0IDM0Mi44NzIgMTQzLjgzNEMzODIuMjQgMTIyLjM5NCA0MzEuNTM0IDEzNi45MjcgNDUyLjk3NCAxNzYuMjk1TDQ1NC42MjYgMTc5LjMyOEM0NzYuMDY2IDIxOC42OTcgNDYxLjUzMyAyNjcuOTkyIDQyMi4xNjUgMjg5LjQzMkMzODIuNzk3IDMxMC44NzEgMzMzLjUwMiAyOTYuMzM4IDMxMi4wNjIgMjU2Ljk3TDMxMC40MSAyNTMuOTM3WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTIwNS4wODEgMjY5LjgxNkMyMTMuOTYzIDIyNS44NzcgMTg1LjU0MyAxODMuMDU3IDE0MS42MDQgMTc0LjE3NkM5Ny42NjQ3IDE2NS4yOTUgNTQuODQ1IDE5My43MTUgNDUuOTYzNiAyMzcuNjU0TDQ1LjI3OTQgMjQxLjAzOUMzNi4zOTg3IDI4NC45NzggNjQuODE4NSAzMjcuNzk4IDEwOC43NTggMzM2LjY3OUMxNTIuNjk3IDM0NS41NiAxOTUuNTE2IDMxNy4xNCAyMDQuMzk3IDI3My4yMDFMMjA1LjA4MSAyNjkuODE2WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTI1OS45OTggMzQ1LjUxNUMyNjMuNDc0IDM1Mi40NDMgMjc4LjUyOSAzNTAuMTc0IDI3OS44MDcgMzQyLjUyOVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0yNTkuOTk4IDM0NS41MTVDMjYzLjQ3NCAzNTIuNDQzIDI3OC41MjkgMzUwLjE3NCAyNzkuODA3IDM0Mi41MjkiIHN0cm9rZS13aWR0aD0iNS41MjYzMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2U9ImJsYWNrIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3N0cm9rZTBfOTExXzMzMSIgZmlsbD0iYmxhY2siLz4KPG1hc2sgaWQ9InN0cm9rZTFfOTExXzMzMSIgZmlsbD0id2hpdGUiPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2UwXzkxMV8zMzEiLz4KPC9tYXNrPgo8cGF0aCBkPSJNMzM3Ljk5NyAyNzQuMzc2QzMzOC45NjMgMjgwLjc5IDMzNS45MjUgMjg2LjU2NSAzMzEuMjA5IDI4Ny4yNzZDMzI2LjQ5MyAyODcuOTg3IDMyMS44ODcgMjgzLjM2NCAzMjAuOTIgMjc2Ljk1MUMzMTkuOTUzIDI3MC41MzcgMzIyLjk5MiAyNjQuNzYyIDMyNy43MDggMjY0LjA1MUMzMzIuNDI0IDI2My4zNCAzMzcuMDMgMjY3Ljk2MyAzMzcuOTk3IDI3NC4zNzZaIiBzdHJva2Utd2lkdGg9IjIuODE5NTUiIHN0cm9rZT0iYmxhY2siIG1hc2s9InVybCgjc3Ryb2tlMV85MTFfMzMxKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2UyXzkxMV8zMzEiIGZpbGw9ImJsYWNrIi8+CjxtYXNrIGlkPSJzdHJva2UzXzkxMV8zMzEiIGZpbGw9IndoaXRlIj4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlMl85MTFfMzMxIi8+CjwvbWFzaz4KPHBhdGggZD0iTTI1NS4wMDMgMjYyLjUzNUMyNzQuMzQgMjU4LjAyMiAyODMuMTczIDI3NS4wMzMgMjg2LjkxMSAyODguODRDMjkxLjYyOCAzMDYuMjY1IDI5NS4wOTggMzI3LjEwMyAyNzAuNTUzIDMzMy4zNTNDMjU3LjEwNSAzMzYuNDAyIDI0NC45NjUgMzMwLjc2OSAyNDAuOTk3IDMxOC45NzVDMjM1LjU3NCAzMDIuODU5IDIzMi42NzcgMjY5Ljk1NiAyNTUuMDAzIDI2Mi41MzVaIiBzdHJva2Utd2lkdGg9IjEuMzgxNTgiIHN0cm9rZT0iYmxhY2siIG1hc2s9InVybCgjc3Ryb2tlM185MTFfMzMxKSIvPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2U0XzkxMV8zMzEiIGZpbGw9ImJsYWNrIi8+CjxtYXNrIGlkPSJzdHJva2U1XzkxMV8zMzEiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjE4MC4yNzkiIHk9IjI4MS4xMjQiIHdpZHRoPSIyNC43OTAyIiBoZWlnaHQ9IjI5LjgyODgiIGZpbGw9ImJsYWNrIj4KPHJlY3QgZmlsbD0id2hpdGUiIHg9IjE4MC4yNzkiIHk9IjI4MS4xMjQiIHdpZHRoPSIyNC43OTAyIiBoZWlnaHQ9IjI5LjgyODgiLz4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlNF85MTFfMzMxIi8+CjwvbWFzaz4KPHBhdGggZD0iTTIwMS4zODIgMjk0Ljk3MkMyMDIuMzQ5IDMwMS4zODUgMTk5LjMxIDMwNy4xNiAxOTQuNTk0IDMwNy44NzFDMTg5Ljg3OCAzMDguNTgyIDE4NS4yNzIgMzAzLjk2IDE4NC4zMDUgMjk3LjU0NkMxODMuMzM4IDI5MS4xMzMgMTg2LjM3NyAyODUuMzU4IDE5MS4wOTMgMjg0LjY0N0MxOTUuODA5IDI4My45MzYgMjAwLjQxNSAyODguNTU5IDIwMS4zODIgMjk0Ljk3MloiIHN0cm9rZS13aWR0aD0iMi44MTk1NSIgc3Ryb2tlPSJibGFjayIgbWFzaz0idXJsKCNzdHJva2U1XzkxMV8zMzEpIi8+CjxkZWZzPgo8cGF0aCBpZD0ic3Ryb2tlMF85MTFfMzMxIiBkPSJNMzM3Ljk5NyAyNzQuMzc2QzMzOC45NjMgMjgwLjc5IDMzNS45MjUgMjg2LjU2NSAzMzEuMjA5IDI4Ny4yNzZDMzI2LjQ5MyAyODcuOTg3IDMyMS44ODcgMjgzLjM2NCAzMjAuOTIgMjc2Ljk1MUMzMTkuOTUzIDI3MC41MzcgMzIyLjk5MiAyNjQuNzYyIDMyNy43MDggMjY0LjA1MUMzMzIuNDI0IDI2My4zNCAzMzcuMDMgMjY3Ljk2MyAzMzcuOTk3IDI3NC4zNzZaIi8+CjxwYXRoIGlkPSJzdHJva2UyXzkxMV8zMzEiIGQ9Ik0yNTUuMDAzIDI2Mi41MzVDMjc0LjM0IDI1OC4wMjIgMjgzLjE3MyAyNzUuMDMzIDI4Ni45MTEgMjg4Ljg0QzI5MS42MjggMzA2LjI2NSAyOTUuMDk4IDMyNy4xMDMgMjcwLjU1MyAzMzMuMzUzQzI1Ny4xMDUgMzM2LjQwMiAyNDQuOTY1IDMzMC43NjkgMjQwLjk5NyAzMTguOTc1QzIzNS41NzQgMzAyLjg1OSAyMzIuNjc3IDI2OS45NTYgMjU1LjAwMyAyNjIuNTM1WiIvPgo8cGF0aCBpZD0ic3Ryb2tlNF85MTFfMzMxIiBkPSJNMjAxLjM4MiAyOTQuOTcyQzIwMi4zNDkgMzAxLjM4NSAxOTkuMzEgMzA3LjE2IDE5NC41OTQgMzA3Ljg3MUMxODkuODc4IDMwOC41ODIgMTg1LjI3MiAzMDMuOTYgMTg0LjMwNSAyOTcuNTQ2QzE4My4zMzggMjkxLjEzMyAxODYuMzc3IDI4NS4zNTggMTkxLjA5MyAyODQuNjQ3QzE5NS44MDkgMjgzLjkzNiAyMDAuNDE1IDI4OC41NTkgMjAxLjM4MiAyOTQuOTcyWiIvPgo8L2RlZnM+Cjwvc3ZnPgo8c3ZnIHg9IjcyNSIgeT0iMjE3LjUiIHdpZHRoPSI2ODEiIGhlaWdodD0iMjY3IiB2aWV3Qm94PSIwIDAgNjgxIDI2NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTEwNS40MTEgMjY3QzgyLjUyNTQgMjY3IDYzLjIyMzMgMjYxLjY4MyA0Ny41MDQxIDI1MS4wNDlDMzEuNzg1IDI0MC40MTYgMTkuODgwMSAyMjUuNjIxIDExLjc4OTMgMjA2LjY2NUMzLjkyOTc4IDE4Ny40NzggMCAxNjUuMDU1IDAgMTM5LjM5NUMwIDExNC40MjkgNC4xNjA5NSA5Mi40Njc1IDEyLjQ4MjggNzMuNTExN0MyMS4wMzU5IDU0LjMyNDcgMzMuNTE4NyAzOS40MTQzIDQ5LjkzMTMgMjguNzgwNUM2Ni41NzUxIDE3LjkxNTYgODcuMDMzMSAxMi40ODMxIDExMS4zMDUgMTIuNDgzMUMxMjcuMDI0IDEyLjQ4MzEgMTQwLjA4NSAxNC4yMTY5IDE1MC40ODggMTcuNjg0NEMxNjAuODkgMjAuOTIwOCAxNjguNjM0IDI1LjU0NDIgMTczLjcxOSAzMS41NTQ2QzE3OC44MDUgMzcuMzMzOCAxODEuMzQ4IDQzLjkyMjEgMTgxLjM0OCA1MS4zMTk1QzE4MS4zNDggNTguNzE2OSAxNzguNDU4IDY0LjYxMTcgMTcyLjY3OSA2OS4wMDM5QzE2Ni45IDczLjM5NjEgMTU5LjczNCA3NS41OTIyIDE1MS4xODEgNzUuNTkyMkMxNTEuMTgxIDY4LjQyNiAxNDkuOTEgNjEuNDkwOSAxNDcuMzY3IDU0Ljc4N0MxNDQuODI0IDQ3Ljg1MiAxNDAuNTQ4IDQyLjE4ODMgMTM0LjUzNyAzNy43OTYxQzEyOC43NTggMzMuMTcyNyAxMjAuNzgzIDMwLjg2MTEgMTEwLjYxMiAzMC44NjExQzkzLjI3NDUgMzAuODYxMSA3OS4yODkxIDM1LjEzNzcgNjguNjU1NiA0My42OTA5QzU4LjAyMjEgNTIuMDEzIDUwLjI3ODEgNjQuMjY0OSA0NS40MjM3IDgwLjQ0NjhDNDAuODAwNCA5Ni42Mjg2IDM4LjQ4ODggMTE2LjI3OCAzOC40ODg4IDEzOS4zOTVDMzguNDg4OCAxNTkuOTY5IDQwLjkxNiAxNzguMjMxIDQ1Ljc3MDQgMTk0LjE4MkM1MC44NTYgMjA5LjkwMSA1OC43MTU2IDIyMi4xNTMgNjkuMzQ5MSAyMzAuOTM4Qzc5Ljk4MjYgMjM5LjcyMiA5My43MzY5IDI0NC4xMTQgMTEwLjYxMiAyNDQuMTE0QzEyMS45MzkgMjQ0LjExNCAxMzEuNTMyIDI0Mi43MjcgMTM5LjM5MiAyMzkuOTUzQzE0Ny4yNTEgMjM3LjE3OSAxNTMuODM5IDIzMy41OTYgMTU5LjE1NiAyMjkuMjA0QzE2NC43MDQgMjI0LjU4MSAxNjkuNDQzIDIxOS43MjYgMTczLjM3MyAyMTQuNjRDMTc1LjIyMiAyMTUuNzk2IDE3Ni43MjUgMjE3LjUzIDE3Ny44OCAyMTkuODQyQzE3OS4yNjcgMjIxLjkyMiAxNzkuOTYxIDIyNC42OTYgMTc5Ljk2MSAyMjguMTY0QzE3OS45NjEgMjMyLjU1NiAxNzguNDU4IDIzNy4wNjQgMTc1LjQ1MyAyNDEuNjg3QzE3Mi40NDggMjQ2LjA3OSAxNjcuOTQgMjUwLjI0IDE2MS45MyAyNTQuMTdDMTU1LjkyIDI1Ny44NjkgMTQ4LjE3NiAyNjAuOTkgMTM4LjY5OCAyNjMuNTMyQzEyOS40NTIgMjY1Ljg0NCAxMTguMzU2IDI2NyAxMDUuNDExIDI2N1oiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0yOTIuNzQzIDI2N0MyNjcuNzc3IDI2NyAyNDguMTI4IDI1OS4wMjUgMjMzLjc5NiAyNDMuMDc0QzIxOS40NjQgMjI3LjEyMyAyMTIuMjk4IDIwMi44NTEgMjEyLjI5OCAxNzAuMjU2QzIxMi4yOTggMTM3Ljg5MiAyMTkuMTE3IDExMy44NTEgMjMyLjc1NiA5OC4xMzEyQzI0Ni42MjUgODIuMTgwNSAyNjYuOTY4IDc0LjIwNTIgMjkzLjc4MyA3NC4yMDUyQzMxOC43NDkgNzQuMjA1MiAzMzguMzk3IDgyLjE4MDUgMzUyLjczIDk4LjEzMTJDMzY3LjA2MiAxMTMuODUxIDM3NC4yMjggMTM3Ljg5MiAzNzQuMjI4IDE3MC4yNTZDMzc0LjIyOCAyMDIuODUxIDM2Ny4yOTMgMjI3LjEyMyAzNTMuNDIzIDI0My4wNzRDMzM5Ljc4NCAyNTkuMDI1IDMxOS41NTggMjY3IDI5Mi43NDMgMjY3Wk0yOTMuNDM2IDI0OC45NjlDMzA0Ljk5NCAyNDguOTY5IDMxNC4yNDEgMjQ2LjA3OSAzMjEuMTc2IDI0MC4zQzMyOC4xMTEgMjM0LjI5IDMzMy4wODEgMjI1LjM5IDMzNi4wODYgMjEzLjZDMzM5LjA5MSAyMDEuODEgMzQwLjU5MyAxODcuMzYyIDM0MC41OTMgMTcwLjI1NkMzNDAuNTkzIDE1Mi45MTggMzM4Ljk3NSAxMzguNTg2IDMzNS43MzkgMTI3LjI1OEMzMzIuNzM0IDExNS43IDMyNy43NjQgMTA3LjAzMSAzMjAuODI5IDEwMS4yNTJDMzEzLjg5NCA5NS40NzI3IDMwNC42NDggOTIuNTgzMSAyOTMuMDg5IDkyLjU4MzFDMjgxLjUzMSA5Mi41ODMxIDI3Mi4yODUgOTUuNDcyNyAyNjUuMzUgMTAxLjI1MkMyNTguNDE1IDEwNy4wMzEgMjUzLjQ0NSAxMTUuNyAyNTAuNDQgMTI3LjI1OEMyNDcuNDM0IDEzOC41ODYgMjQ1LjkzMiAxNTIuOTE4IDI0NS45MzIgMTcwLjI1NkMyNDUuOTMyIDE4Ny4zNjIgMjQ3LjQzNCAyMDEuODEgMjUwLjQ0IDIxMy42QzI1My42NzYgMjI1LjM5IDI1OC43NjIgMjM0LjI5IDI2NS42OTYgMjQwLjNDMjcyLjYzMSAyNDYuMDc5IDI4MS44NzggMjQ4Ljk2OSAyOTMuNDM2IDI0OC45NjlaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzk3Ljg1OCAyNjMuNTMyVjI0OC45NjlINDAyLjM2NkM0MDcuNjgyIDI0OC45NjkgNDEyLjQyMSAyNDguMzkxIDQxNi41ODIgMjQ3LjIzNUM0MjAuOTc0IDI0Ni4wNzkgNDI0LjQ0MiAyNDMuNzY4IDQyNi45ODUgMjQwLjNDNDI5LjUyNyAyMzYuNjAxIDQzMC43OTkgMjMxLjE2OSA0MzAuNzk5IDIyNC4wMDNWMzguMTQyOUM0MzAuNzk5IDMxLjIwNzggNDI5LjQxMiAyNi4xMjIxIDQyNi42MzggMjIuODg1N0M0MjQuMDk1IDE5LjQxODIgNDIwLjYyOCAxNy4yMjIxIDQxNi4yMzUgMTYuMjk3NEM0MTIuMDc0IDE1LjE0MTYgNDA3LjQ1MSAxNC41NjM2IDQwMi4zNjYgMTQuNTYzNkgzOTcuODU4VjBINDYzLjM5M1YyMjQuMDAzQzQ2My4zOTMgMjMxLjE2OSA0NjQuNjY0IDIzNi42MDEgNDY3LjIwNyAyNDAuM0M0NjkuNzUgMjQzLjc2OCA0NzMuMjE3IDI0Ni4wNzkgNDc3LjYwOSAyNDcuMjM1QzQ4Mi4wMDEgMjQ4LjM5MSA0ODYuNzQgMjQ4Ljk2OSA0OTEuODI2IDI0OC45NjlINDk2LjMzNFYyNjMuNTMySDM5Ny44NThaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNNTcxLjc3NSAyNjdDNTYxLjYwNCAyNjcgNTUyLjM1NyAyNjUuMDM1IDU0NC4wMzYgMjYxLjEwNUM1MzUuOTQ1IDI1Ni45NDQgNTI5LjU4OCAyNTAuODE4IDUyNC45NjUgMjQyLjcyN0M1MjAuMzQxIDIzNC40MDUgNTE4LjAzIDIyNC4wMDMgNTE4LjAzIDIxMS41MTlDNTE4LjAzIDE5My4wMjYgNTI0LjUwMiAxNzkuMzg3IDUzNy40NDcgMTcwLjYwM0M1NTAuNjI0IDE2MS44MTggNTcwLjUwNCAxNTYuOTY0IDU5Ny4wODggMTU2LjAzOUw2MjUuODY3IDE1NC45OTlWMTM0LjE5NEM2MjUuODY3IDEyNS44NzEgNjI1LjE3NCAxMTguNTkgNjIzLjc4NyAxMTIuMzQ4QzYyMi40IDEwNS44NzUgNjE5LjM5NSAxMDAuNzkgNjE0Ljc3MiA5Ny4wOTA5QzYxMC4xNDggOTMuMzkyMiA2MDMuMDk4IDkxLjU0MjkgNTkzLjYyIDkxLjU0MjlDNTg0LjgzNiA5MS41NDI5IDU3OC4xMzIgOTMuMTYxIDU3My41MDkgOTYuMzk3NEM1NjguODg2IDk5LjYzMzggNTY1Ljc2NSAxMDQuMTQyIDU2NC4xNDcgMTA5LjkyMUM1NjIuNzYgMTE1LjQ2OSA1NjIuMDY2IDEyMS45NDIgNTYyLjA2NiAxMjkuMzM5QzU1Mi4zNTcgMTI5LjMzOSA1NDQuOTYgMTI3LjcyMSA1MzkuODc1IDEyNC40ODRDNTM1LjAyIDEyMS4wMTcgNTMyLjU5MyAxMTUuMzUzIDUzMi41OTMgMTA3LjQ5NEM1MzIuNTkzIDk5LjQwMjYgNTM1LjM2NyA5Mi45Mjk5IDU0MC45MTUgODguMDc1M0M1NDYuNjk0IDgzLjIyMDggNTU0LjMyMiA3OS43NTMzIDU2My44IDc3LjY3MjdDNTczLjI3OCA3NS4zNjExIDU4My42OCA3NC4yMDUyIDU5NS4wMDcgNzQuMjA1MkM2MTYuMjc0IDc0LjIwNTIgNjMyLjEwOSA3OC43MTMgNjQyLjUxMSA4Ny43Mjg2QzY1My4xNDUgOTYuNzQ0MiA2NTguNDYyIDExMi4yMzIgNjU4LjQ2MiAxMzQuMTk0VjIyNC4wMDNDNjU4LjQ2MiAyMzAuNDc1IDY1OS4xNTUgMjM1LjU2MSA2NjAuNTQyIDIzOS4yNkM2NjEuOTI5IDI0Mi43MjcgNjY0LjI0MSAyNDUuMjcgNjY3LjQ3NyAyNDYuODg4QzY3MC43MTMgMjQ4LjI3NSA2NzQuODc0IDI0OC45NjkgNjc5Ljk2IDI0OC45NjlINjgxVjI2My41MzJINjM0LjE4OUw2MjguNjQxIDIzMy43MTJINjI1Ljg2N0M2MjEuMDEzIDI0MC4xODQgNjE2LjI3NCAyNDUuOTY0IDYxMS42NTEgMjUxLjA0OUM2MDcuMDI4IDI1NS45MDQgNjAxLjU5NSAyNTkuODM0IDU5NS4zNTQgMjYyLjgzOUM1ODkuMzQ0IDI2NS42MTMgNTgxLjQ4NCAyNjcgNTcxLjc3NSAyNjdaTTU3OS43NSAyNDUuNTAxQzU4OS4yMjggMjQ1LjUwMSA1OTcuMzE5IDI0My41MzYgNjA0LjAyMyAyMzkuNjA3QzYxMC45NTcgMjM1LjY3NyA2MTYuMjc0IDIzMC4xMjkgNjE5Ljk3MyAyMjIuOTYyQzYyMy45MDMgMjE1LjU2NSA2MjUuODY3IDIwNy4wMTIgNjI1Ljg2NyAxOTcuMzAzVjE2OS4yMTZMNjAzLjY3NiAxNzAuMjU2QzU5MC40OTkgMTcwLjcxOCA1ODAuMDk3IDE3Mi42ODMgNTcyLjQ2OSAxNzYuMTUxQzU2NS4wNzEgMTc5LjYxOCA1NTkuNzU1IDE4NC40NzMgNTU2LjUxOCAxOTAuNzE0QzU1My4yODIgMTk2LjcyNSA1NTEuNjY0IDIwNC4yMzggNTUxLjY2NCAyMTMuMjUzQzU1MS42NjQgMjIwLjQxOSA1NTIuNzA0IDIyNi40MyA1NTQuNzg1IDIzMS4yODRDNTU2Ljg2NSAyMzUuOTA4IDU1OS45ODYgMjM5LjQ5MSA1NjQuMTQ3IDI0Mi4wMzRDNTY4LjMwOCAyNDQuMzQ1IDU3My41MDkgMjQ1LjUwMSA1NzkuNzUgMjQ1LjUwMVoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo8L3N2Zz4=",
+    symbol: "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfOTExXzM2MSkiPgo8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjI1NiIgZmlsbD0iI0Y4OEYzOCIvPgo8bWFzayBpZD0ibWFzazBfOTExXzM2MSIgc3R5bGU9Im1hc2stdHlwZTpsdW1pbmFuY2UiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9Ijk1IiB5PSIxMDYiIHdpZHRoPSIzMzIiIGhlaWdodD0iMzMyIj4KPHBhdGggZD0iTTI1OS44MjMgNDM3LjU5OUMzNTEuMTc2IDQzOC4yOCA0MjUuNzg0IDM2NC43NzYgNDI2LjQ2NSAyNzMuNDIzQzQyNy4xNDYgMTgyLjA3MSAzNTMuNjQyIDEwNy40NjIgMjYyLjI4OSAxMDYuNzgyQzE3MC45MzYgMTA2LjEwMSA5Ni4zMjc5IDE3OS42MDUgOTUuNjQ3MSAyNzAuOTU4Qzk0Ljk2NjIgMzYyLjMxMSAxNjguNDcgNDM2LjkxOSAyNTkuODIzIDQzNy41OTlaIiBmaWxsPSJ3aGl0ZSIvPgo8L21hc2s+CjxnIG1hc2s9InVybCgjbWFzazBfOTExXzM2MSkiPgo8cGF0aCBkPSJNMjA0LjExOSA0MjMuMzkzQzIwMC41NjUgMzk5LjgxNSAyMTYuNzk3IDM3Ny44MiAyNDAuMzc1IDM3NC4yNjVMMjg4LjE5IDM2Ny4wNTdDMzExLjc2OCAzNjMuNTAzIDMzMy43NjMgMzc5LjczNSAzMzcuMzE4IDQwMy4zMTNDMzQwLjg3MiA0MjYuODkxIDMyNC42NCA0NDguODg3IDMwMS4wNjIgNDUyLjQ0MUwyNTMuMjQ3IDQ1OS42NDlDMjI5LjY2OSA0NjMuMjA0IDIwNy42NzQgNDQ2Ljk3MiAyMDQuMTE5IDQyMy4zOTNaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMjM3LjcyOCA0MTcuMTk0QzI0MS42OTcgMzk5LjUxMiAyMzQuMjYzIDM4My4yNSAyMjEuMTIzIDM4MC44NzFDMjA3Ljk4NCAzNzguNDkyIDE5NC4xMTUgMzkwLjg5NyAxOTAuMTQ2IDQwOC41NzlDMTg2LjE3OCA0MjYuMjYxIDE5My42MTIgNDQyLjUyNCAyMDYuNzUxIDQ0NC45MDNDMjE5Ljg5MSA0NDcuMjgyIDIzMy43NTkgNDM0Ljg3NiAyMzcuNzI4IDQxNy4xOTRaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMzA0LjQ5NyA0MDcuMTI5QzI5NS40OTIgMzkxLjQwMyAyOTcuODAyIDM3My42NzEgMzA5LjY1NiAzNjcuNTI0QzMyMS41MSAzNjEuMzc3IDMzOC40MTkgMzY5LjE0MyAzNDcuNDI0IDM4NC44NjlDMzU2LjQyOSA0MDAuNTk1IDM1NC4xMiA0MTguMzI3IDM0Mi4yNjYgNDI0LjQ3M0MzMzAuNDEyIDQzMC42MiAzMTMuNTAyIDQyMi44NTUgMzA0LjQ5NyA0MDcuMTI5WiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8cGF0aCBkPSJNMjM4LjE4NiAxMzMuNjM3QzI3Ny43MjcgMTI3LjY3NiAzMTAuNDE4IDEzMi44MTggMzM1LjE3OSAxNDguNTlDMzM3LjYyNSAxNDYuODgzIDM0MC4xOSAxNDUuMjk0IDM0Mi44NzEgMTQzLjgzNEMzODIuMjM5IDEyMi4zOTUgNDMxLjUzNCAxMzYuOTI3IDQ1Mi45NzQgMTc2LjI5NUw0NTQuNjI2IDE3OS4zMjhDNDc2LjA2NiAyMTguNjk2IDQ2MS41MzMgMjY3Ljk5MSA0MjIuMTY1IDI4OS40MzJDNDEwLjEzMyAyOTUuOTg0IDM5Ny4xNzMgMjk5LjE3NSAzODQuMzY1IDI5OS4zMjVDMzgxLjEzNyAzMTEuNzcyIDM3NS42MyAzMjMuNTU5IDM2Ny40MTggMzM0LjY5NkMzNDguNjM3IDM1OS40NTIgMzE4LjYxNiAzNzMuMDA2IDI3NS4yNTcgMzc5LjU0M0MyMzEuODk4IDM4Ni4wNzkgMTk5LjIxNSAzODEuOTc4IDE3My45NyAzNjMuODU5QzE2Mi44NTggMzU1LjY1MSAxNTQuMTMgMzQ2LjAzIDE0Ny4zODEgMzM1LjExQzEzNS4yMTIgMzM4LjYzOCAxMjIuMDM2IDMzOS4zNjMgMTA4Ljc1NyAzMzYuNjc5QzY0LjgxODEgMzI3Ljc5NyAzNi4zOTg3IDI4NC45NzggNDUuMjc5MyAyNDEuMDM5TDQ1Ljk2MyAyMzcuNjU0QzU0Ljg0NDQgMTkzLjcxNSA5Ny42NjQyIDE2NS4yOTUgMTQxLjYwMyAxNzQuMTc2QzE0NC40ODggMTc0Ljc1OSAxNDcuMzA1IDE3NS40ODkgMTUwLjA1IDE3Ni4zNTVDMTY5LjA2NiAxNTQuMDc4IDE5OC43NDIgMTM5LjU4MyAyMzguMTg2IDEzMy42MzdaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMjU5Ljk5OCAzNDUuNTE1QzI2My40NzQgMzUyLjQ0MyAyNzguNTI4IDM1MC4xNzQgMjc5LjgwNyAzNDIuNTI5IiBzdHJva2Utd2lkdGg9IjUuNTI2MzIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjRjg4RjM4Ii8+Cjx1c2UgeGxpbms6aHJlZj0iI3N0cm9rZTBfOTExXzM2MSIgZmlsbD0iI0Y4OEYzOCIvPgo8bWFzayBpZD0ic3Ryb2tlMV85MTFfMzYxIiBmaWxsPSJ3aGl0ZSI+Cjx1c2UgeGxpbms6aHJlZj0iI3N0cm9rZTBfOTExXzM2MSIvPgo8L21hc2s+CjxwYXRoIGQ9Ik0zMzcuOTk2IDI3NC4zNzZDMzM4Ljk2MyAyODAuNzkgMzM1LjkyNCAyODYuNTY1IDMzMS4yMDggMjg3LjI3NkMzMjYuNDkzIDI4Ny45ODcgMzIxLjg4NiAyODMuMzY0IDMyMC45MiAyNzYuOTUxQzMxOS45NTMgMjcwLjUzNyAzMjIuOTkxIDI2NC43NjIgMzI3LjcwNyAyNjQuMDUxQzMzMi40MjMgMjYzLjM0IDMzNy4wMjkgMjY3Ljk2MyAzMzcuOTk2IDI3NC4zNzZaIiBzdHJva2Utd2lkdGg9IjIuODE5NTUiIHN0cm9rZT0iI0Y4OEYzOCIgbWFzaz0idXJsKCNzdHJva2UxXzkxMV8zNjEpIi8+Cjx1c2UgeGxpbms6aHJlZj0iI3N0cm9rZTJfOTExXzM2MSIgZmlsbD0iI0Y4OEYzOCIvPgo8bWFzayBpZD0ic3Ryb2tlM185MTFfMzYxIiBmaWxsPSJ3aGl0ZSI+Cjx1c2UgeGxpbms6aHJlZj0iI3N0cm9rZTJfOTExXzM2MSIvPgo8L21hc2s+CjxwYXRoIGQ9Ik0yNTUuMDAzIDI2Mi41MzVDMjc0LjMzOSAyNTguMDIyIDI4My4xNzIgMjc1LjAzMyAyODYuOTExIDI4OC44NEMyOTEuNjI4IDMwNi4yNjUgMjk1LjA5OCAzMjcuMTAzIDI3MC41NTIgMzMzLjM1M0MyNTcuMTA0IDMzNi40MDIgMjQ0Ljk2NCAzMzAuNzY5IDI0MC45OTYgMzE4Ljk3NUMyMzUuNTc0IDMwMi44NTkgMjMyLjY3NyAyNjkuOTU2IDI1NS4wMDMgMjYyLjUzNVoiIHN0cm9rZS13aWR0aD0iMS4zODE1OCIgc3Ryb2tlPSIjRjg4RjM4IiBtYXNrPSJ1cmwoI3N0cm9rZTNfOTExXzM2MSkiLz4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlNF85MTFfMzYxIiBmaWxsPSIjRjg4RjM4Ii8+CjxtYXNrIGlkPSJzdHJva2U1XzkxMV8zNjEiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjE4MC4yNzgiIHk9IjI4MS4xMjQiIHdpZHRoPSIyNC43OTAyIiBoZWlnaHQ9IjI5LjgyODgiIGZpbGw9ImJsYWNrIj4KPHJlY3QgZmlsbD0id2hpdGUiIHg9IjE4MC4yNzgiIHk9IjI4MS4xMjQiIHdpZHRoPSIyNC43OTAyIiBoZWlnaHQ9IjI5LjgyODgiLz4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlNF85MTFfMzYxIi8+CjwvbWFzaz4KPHBhdGggZD0iTTIwMS4zODIgMjk0Ljk3MkMyMDIuMzQ4IDMwMS4zODUgMTk5LjMxIDMwNy4xNiAxOTQuNTk0IDMwNy44NzFDMTg5Ljg3OCAzMDguNTgyIDE4NS4yNzIgMzAzLjk2IDE4NC4zMDUgMjk3LjU0NkMxODMuMzM4IDI5MS4xMzMgMTg2LjM3NyAyODUuMzU4IDE5MS4wOTMgMjg0LjY0N0MxOTUuODA5IDI4My45MzYgMjAwLjQxNSAyODguNTU5IDIwMS4zODIgMjk0Ljk3MloiIHN0cm9rZS13aWR0aD0iMi44MTk1NSIgc3Ryb2tlPSIjRjg4RjM4IiBtYXNrPSJ1cmwoI3N0cm9rZTVfOTExXzM2MSkiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF85MTFfMzYxIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjxwYXRoIGlkPSJzdHJva2UwXzkxMV8zNjEiIGQ9Ik0zMzcuOTk2IDI3NC4zNzZDMzM4Ljk2MyAyODAuNzkgMzM1LjkyNCAyODYuNTY1IDMzMS4yMDggMjg3LjI3NkMzMjYuNDkzIDI4Ny45ODcgMzIxLjg4NiAyODMuMzY0IDMyMC45MiAyNzYuOTUxQzMxOS45NTMgMjcwLjUzNyAzMjIuOTkxIDI2NC43NjIgMzI3LjcwNyAyNjQuMDUxQzMzMi40MjMgMjYzLjM0IDMzNy4wMjkgMjY3Ljk2MyAzMzcuOTk2IDI3NC4zNzZaIi8+CjxwYXRoIGlkPSJzdHJva2UyXzkxMV8zNjEiIGQ9Ik0yNTUuMDAzIDI2Mi41MzVDMjc0LjMzOSAyNTguMDIyIDI4My4xNzIgMjc1LjAzMyAyODYuOTExIDI4OC44NEMyOTEuNjI4IDMwNi4yNjUgMjk1LjA5OCAzMjcuMTAzIDI3MC41NTIgMzMzLjM1M0MyNTcuMTA0IDMzNi40MDIgMjQ0Ljk2NCAzMzAuNzY5IDI0MC45OTYgMzE4Ljk3NUMyMzUuNTc0IDMwMi44NTkgMjMyLjY3NyAyNjkuOTU2IDI1NS4wMDMgMjYyLjUzNVoiLz4KPHBhdGggaWQ9InN0cm9rZTRfOTExXzM2MSIgZD0iTTIwMS4zODIgMjk0Ljk3MkMyMDIuMzQ4IDMwMS4zODUgMTk5LjMxIDMwNy4xNiAxOTQuNTk0IDMwNy44NzFDMTg5Ljg3OCAzMDguNTgyIDE4NS4yNzIgMzAzLjk2IDE4NC4zMDUgMjk3LjU0NkMxODMuMzM4IDI5MS4xMzMgMTg2LjM3NyAyODUuMzU4IDE5MS4wOTMgMjg0LjY0N0MxOTUuODA5IDI4My45MzYgMjAwLjQxNSAyODguNTU5IDIwMS4zODIgMjk0Ljk3MloiLz4KPC9kZWZzPgo8L3N2Zz4K",
     co:     "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI3MCAxODUgNjYwIDUzMCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTU5OS40MzEgMTk5QzY1Ny4zMTcgMTk5IDcwMy4wMDQgMjEzLjQxNSA3MzUuMDQ0IDI0MS4zMzRDNzM4LjkxNCAyMzkuNDIgNzQyLjkyOCAyMzcuNjk4IDc0Ny4wNzkgMjM2LjE4OEM4MDguMDU5IDIxMy45OTMgODc1LjQ4NiAyNDUuNDM0IDg5Ny42ODEgMzA2LjQxNEw4OTkuMzkxIDMxMS4xMTJDOTIxLjU4NSAzNzIuMDkyIDg5MC4xNDQgNDM5LjUxOSA4MjkuMTY0IDQ2MS43MTRDODEwLjUyNyA0NjguNDk3IDc5MS4yODkgNDcwLjI2OSA3NzIuOTIzIDQ2Ny43MjFDNzY1LjYxNyA0ODQuODQgNzU1LjE5IDUwMC41MjIgNzQxLjAzMiA1MTQuNjkyQzcyMy43OTkgNTMxLjQ3NiA3MDIuNjU1IDU0Mi45NzYgNjc3LjAwNSA1NTAuMDQ4QzY5Mi4yNTQgNTUxLjcwNCA3MDcuODc4IDU2NC45NjkgNzE1LjM3NyA1ODQuMjc4QzcyNC44NzQgNjA4LjczMyA3MTcuNzQxIDYzMy42MTYgNjk5LjQ0NiA2MzkuODU2QzY5NS42NzQgNjQxLjE0MyA2OTEuNzIzIDY0MS41MzUgNjg3Ljc0MiA2NDEuMTM1QzY4NC41MTIgNjQ2LjQgNjgwLjUyNSA2NTEuMTUxIDY3NS45MzEgNjU1LjIzM1Y2NjguNUM2NzUuOTMxIDY4Ni40NDkgNjYxLjM4IDcwMSA2NDMuNDMxIDcwMUM2MjYuMzIzIDcwMSA2MTIuMzAyIDY4Ny43ODEgNjExLjAyNSA2NzFINTg3LjgzNkM1ODYuNTU5IDY4Ny43ODEgNTcyLjUzOSA3MDEgNTU1LjQzMSA3MDFDNTM3LjQ4MSA3MDEgNTIyLjkzMSA2ODYuNDQ5IDUyMi45MzEgNjY4LjVWNjU1LjIzM0M1MTguMzcgNjUxLjE4IDUxNC40MDcgNjQ2LjQ2OSA1MTEuMTg5IDY0MS4yNUM1MDcuNzQyIDY0MS40MTQgNTA0LjMzMiA2NDAuOTc0IDUwMS4wNTcgNjM5Ljg1NkM0ODIuNzYyIDYzMy42MTYgNDc1LjYyOSA2MDguNzMzIDQ4NS4xMjYgNTg0LjI3OEM0OTIuNDQxIDU2NS40NDIgNTA3LjQ4OCA1NTIuMzU3IDUyMi4zNzcgNTUwLjE4OUM0OTYuNDkyIDU0My4xMzEgNDc1LjE3OSA1MzEuNTg5IDQ1Ny44MjkgNTE0LjY5MkM0NDMuNjkzIDUwMC41NDUgNDMzLjI3NyA0ODQuODkxIDQyNS45NzMgNDY3LjgwM0M0MDcuNzkyIDQ3MC4yMjggMzg4Ljc3NCA0NjguNDIyIDM3MC4zNDUgNDYxLjcxNEMzMDkuMzY1IDQzOS41MTkgMjc3LjkyMyAzNzIuMDkyIDMwMC4xMTggMzExLjExMkwzMDEuODI4IDMwNi40MTRDMzI0LjAyMyAyNDUuNDM0IDM5MS40NSAyMTMuOTkzIDQ1Mi40MyAyMzYuMTg4QzQ1Ni40MzMgMjM3LjY0NSA0NjAuMzA4IDIzOS4yOTkgNDY0LjA1IDI0MS4xMzFDNDk2LjA3OCAyMTMuMzQ1IDU0MS42ODQgMTk5IDU5OS40MzEgMTk5WiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMTYxNTE0IiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNNTk1Ljc1NyAzODYuMTRDNjI0LjQxIDM4My44NTIgNjMzLjM4MyA0MTAuMTA5IDYzNS43NTUgNDMwLjY4QzYzOC43NDcgNDU2LjY0MSA2MzkuMjE3IDQ4Ny4yMTggNjAyLjczMyA0OTAuODY3QzU4Mi44MjUgNDkyLjMzIDU2Ni42NjMgNDgxLjY0NyA1NjMuNTI4IDQ2My45MDhDNTU5LjI0NCA0MzkuNjY4IDU2Mi4xOTcgMzkxLjk0NSA1OTUuNzU3IDM4Ni4xNFoiIGZpbGw9IiMxNjE1MTQiLz4KICAgIDxwYXRoIGQ9Ik01ODUgNTA2QzU4OC40OCA1MTYuNjY3IDYxMC41MiA1MTYuNjY3IDYxNCA1MDYiIHN0cm9rZT0iIzE2MTUxNCIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik03MTIgNDIxQzcxMiA0MzAuMzg5IDcwNi40MDQgNDM4IDY5OS41IDQzOEM2OTIuNTk2IDQzOCA2ODcgNDMwLjM4OSA2ODcgNDIxQzY4NyA0MTEuNjExIDY5Mi41OTYgNDA0IDY5OS41IDQwNEM3MDYuNDA0IDQwNCA3MTIgNDExLjYxMSA3MTIgNDIxWiIgZmlsbD0iIzE2MTUxNCIvPgogICAgPHBhdGggZD0iTTUxMiA0MjFDNTEyIDQzMC4zODkgNTA2LjQwNCA0MzggNDk5LjUgNDM4QzQ5Mi41OTYgNDM4IDQ4NyA0MzAuMzg5IDQ4NyA0MjFDNDg3IDQxMS42MTEgNDkyLjU5NiA0MDQgNDk5LjUgNDA0QzUwNi40MDQgNDA0IDUxMiA0MTEuNjExIDUxMiA0MjFaIiBmaWxsPSIjMTYxNTE0Ii8+PC9zdmc+"
   };
 
   document.querySelectorAll('.cola-logo[data-logo]').forEach((el) => {
-    const v = el.getAttribute('data-logo') === 'white' ? 'white' : 'orange';
     const img = document.createElement('img');
-    img.src = COLA_ASSETS[v];
+    img.src = COLA_ASSETS.orange;
     img.alt = 'Cola';
     el.innerHTML = '';
     el.appendChild(img);
   });
-  document.querySelectorAll('img[data-co="outline"]').forEach((img) => {
-    img.src = COLA_ASSETS.co;
-  });
+  document.querySelectorAll('img[data-co="outline"]').forEach((img) => { img.src = COLA_ASSETS.co; });
+  document.querySelectorAll('img[data-co="avatar"]').forEach((img) => { img.src = COLA_ASSETS.symbol; });
 
   const stage = document.getElementById('stage');
   const slides = Array.from(stage.querySelectorAll('.slide'));
@@ -961,10 +1223,8 @@
   const notesMeta = document.getElementById('notes-slide-meta');
 
   let idx = 0, overview = false, wrappers = [], notesOpen = false;
-  // Step reveal state for slides with [data-step] cards (-1 = all lit cleanly, 0..n-1 = focused step)
   const stepState = new Map();
 
-  // Build bottom capsule dots
   const dots = slides.map((_, i) => {
     const b = document.createElement('button');
     b.className = 'dot';
@@ -998,7 +1258,6 @@
     idx = Math.max(0, Math.min(slides.length - 1, next));
     slides.forEach((s, i) => s.classList.toggle('active', i === idx));
     dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-    document.body.classList.toggle('on-dark', slides[idx].classList.contains('is-dark'));
     stepState.set(idx, initStep);
     applyStepFocus(slides[idx], initStep);
     updateNotes();
